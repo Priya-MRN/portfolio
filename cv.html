@@ -312,7 +312,7 @@
       <div class="k">Languages</div><div class="v">PHP, JavaScript (ES6+), TypeScript, Python, SQL, HTML5, CSS3, Dart</div>
       <div class="k">Frameworks</div><div class="v">Laravel, Symfony, CodeIgniter, Node.js, Express.js, React, Next.js, FastAPI, Flutter, Bootstrap, jQuery</div>
       <div class="k">Databases &amp; SQL</div><div class="v">MySQL, SQL, Redis, Eloquent ORM, relational schema design, normalisation, foreign keys, indexing, query optimisation, database migrations, caching, queues, data integrity</div>
-      <div class="k">APIs &amp; Architecture</div><div class="v">REST API design, API versioning, backward-compatible contracts, service-oriented architecture, microservices, internal API services, service decoupling, MVC, OOP, RBAC, authentication &amp; authorisation, token-based auth, webhooks, Firebase, third-party integrations</div>
+      <div class="k">APIs &amp; Architecture</div><div class="v">REST API design, API versioning, backward-compatible contracts, service-oriented architecture, microservices, internal API services, service decoupling, MVC, OOP, RBAC, authentication &amp; authorisation, entitlement &amp; subscription logic, RevenueCat, Stripe, Google Play Billing, Apple App Store in-app purchases, subscription reconciliation, payment webhooks, cross-platform state sync, mobile and web API parity, token-based auth, webhooks, Firebase, third-party integrations</div>
       <div class="k">Testing &amp; Quality</div><div class="v">PHPUnit, unit testing, integration testing, test coverage, regression testing, code review, debugging, production support</div>
       <div class="k">DevOps &amp; Delivery</div><div class="v">Git, GitHub, GitHub Actions, CI/CD, Docker, Railway, Cloudflare Workers, Linux, Jira, Confluence, Agile, Scrum, code review, pull-request workflow, release automation, production support</div>
       <div class="k">AI Engineering</div><div class="v">LLM agent patterns (classification, tool-calling, structured output), AI-assisted development (Claude, GitHub Copilot, OpenAI Codex, Augment, Grok), prompt design, agent guardrails</div>
@@ -334,9 +334,13 @@
         deployment, production support.</li>
         <li><b>Migrated</b> the Practice Self-Compassion backend from CodeIgniter to Laravel, then grew the frontend
         into a full course-creation and course-study platform (blogs, audio practices, teacher profiles).</li>
-        <li><b>Built</b> USPP, an internal API service holding business logic shared by <b>2 products</b> — deployed
-        and released independently of both and called over HTTP, so the shared rules live in one service instead of
-        being duplicated per project.</li>
+        <li><b>Built</b> USPP, an internal API service owning the <b>subscription, user-access and cross-platform
+        sync logic</b> shared by <b>2 products</b> (Practice Self-Compassion and JKZ) — deployed and released
+        independently of both, and called over HTTP by web and mobile clients so entitlements and user state stay
+        consistent across platforms instead of being duplicated per project.</li>
+        <li><b>Integrated</b> <b>RevenueCat</b> to reconcile subscriptions across <b>3 billing sources</b> — Google
+        Play, the Apple App Store and Stripe — behind a single entitlement model, so a purchase made on any platform
+        unlocks access on all of them.</li>
         <li><b>Automated</b> release notes on <b>every production deploy</b>: a GitHub Action parses commits and PR
         titles, writes the changelog to Confluence via REST API, and fires a Cloudflare Workers notification with
         retries and alerting — manual changelog writing cut to <b>zero</b>, never blocking the Railway deploy.</li>
