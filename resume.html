@@ -185,14 +185,14 @@
     h1{ font-size:1.65rem; margin-bottom:3px; }
     .role{ font-size:0.82rem; margin-bottom:8px; }
     .contact-row{ font-size:0.68rem; gap:3px 7px; }
-    section{ margin-bottom:15px; }
+    section{ margin-bottom:11px; }
     h2{ font-size:0.68rem; margin-bottom:8px; padding-bottom:4px; }
     p{ margin-bottom:6px; }
     .lede{ font-size:0.9rem; max-width:none; }
     .strengths{ gap:8px 20px; }
     .strengths .item b{ font-size:0.85rem; margin-bottom:2px; }
     .strengths .item p{ font-size:0.78rem; }
-    .exp-item{ padding-bottom:10px; margin-bottom:10px; break-inside:avoid; }
+    .exp-item{ padding-bottom:7px; margin-bottom:7px; break-inside:avoid; }
     .exp-head{ margin-bottom:3px; gap:10px; }
     .exp-title{ font-size:0.92rem; }
     .exp-when{ font-size:0.7rem; }
@@ -207,8 +207,8 @@
     .skills-grid{ grid-template-columns:128px 1fr; gap:6px 14px; }
     .skills-grid .k{ font-size:0.68rem; }
     .skills-grid .v{ font-size:0.83rem; }
-    ul.bullets{ gap:4px; }
-    ul.bullets li{ font-size:0.83rem; padding-left:13px; max-width:none; }
+    ul.bullets{ gap:3px; }
+    ul.bullets li{ font-size:0.80rem; padding-left:12px; max-width:none; line-height:1.34; }
     ol.steps li{ font-size:0.82rem; margin-bottom:2px; max-width:none; }
     .deep{ padding:13px 15px; margin-bottom:12px; break-inside:avoid; }
     .deep h3{ font-size:0.95rem; }
@@ -257,14 +257,14 @@
 
   <section>
     <h2><span>//</span> professional summary</h2>
-    <p class="lede">Full-stack software engineer with <b>nearly 7 years</b> taking features from spec to production —
-    schema design, REST APIs, and the interfaces on top of them — in PHP (Laravel, CodeIgniter, Symfony), Node.js, and
-    MySQL. Led <b>3 production migrations</b> of live services between frameworks while preserving API contracts, and
-    designs access control as a first-class constraint on sensitive records (RBAC, consent-gated access, regulated
-    student and clinical data). Builds with AI-assisted development and LLM agent patterns — classification,
-    tool-calling, structured output — holding generated code to the same review bar as hand-written code. Delivers
-    remotely with Git, pull-request review, CI/CD, and Agile teams, and owns the release automation that ships the
-    work. HackerRank-certified Software Engineer and SQL (Intermediate).</p>
+    <p class="lede">Full-stack software engineer, <b>nearly 7 years</b> taking features from spec to production —
+    schema design, REST APIs, and the interfaces on them — in PHP (Laravel, CodeIgniter, Symfony), Node.js and MySQL.
+    Led <b>3 production migrations</b> of live services between frameworks with API contracts preserved. Designs
+    access control as a first-class constraint on sensitive records (RBAC, consent-gated access, regulated student and
+    clinical data). Builds with AI-assisted development and LLM agent patterns — classification, tool-calling,
+    structured output — holding generated code to the same review bar, and owns the CI/CD release automation that
+    ships it. Delivers remotely with Git, pull-request review and Agile teams. HackerRank-certified Software Engineer
+    and SQL (Intermediate).</p>
   </section>
 
   <section>
@@ -275,21 +275,19 @@
         <span class="exp-when">05/2025 — Present</span>
       </div>
       <ul class="bullets">
-        <li><b>Deliver</b> end-to-end ownership across <b>3 production products</b>, from MySQL schema and Laravel REST
-        APIs through UI, deployment, and production support.</li>
+        <li><b>Deliver</b> end-to-end ownership of <b>3 production products</b> — MySQL schema, Laravel REST APIs, UI,
+        deployment, production support.</li>
         <li><b>Migrated</b> the Practice Self-Compassion backend from CodeIgniter to Laravel, then grew the frontend
-        from a minimal shell into a full course-creation and course-study platform with blogs, audio practices, and
-        teacher profiles.</li>
-        <li><b>Automated</b> release notes on <b>every production deploy</b> — a GitHub Action parses commits and PR
-        titles, writes a formatted changelog to Confluence via REST API, and fires a Cloudflare Workers notification
-        with retries and alerting — cutting manual changelog writing to <b>zero</b> while never blocking a Railway
-        deploy.</li>
-        <li><b>Ship and maintain</b> the JKZ B2B Teams subscription portal and marketing site, covering feature
-        delivery, stability, and reliability work.</li>
-        <li><b>Modernised</b> the Hjärnfokus Flutter app's backend integrations across major version boundaries,
-        replacing deprecated packages and updating architecture.</li>
-        <li><b>Collaborate</b> remote-first with Australian stakeholders on a Git and pull-request workflow, using
-        Agile practices and AI-assisted development daily.</li>
+        into a full course-creation and course-study platform (blogs, audio practices, teacher profiles).</li>
+        <li><b>Automated</b> release notes on <b>every production deploy</b>: a GitHub Action parses commits and PR
+        titles, writes the changelog to Confluence via REST API, and fires a Cloudflare Workers notification with
+        retries and alerting — manual changelog writing cut to <b>zero</b>, never blocking the Railway deploy.</li>
+        <li><b>Ship and maintain</b> the JKZ B2B Teams subscription portal and marketing site — feature delivery,
+        stability, reliability.</li>
+        <li><b>Modernised</b> Hjärnfokus Flutter backend integrations across major version boundaries, replacing
+        deprecated packages.</li>
+        <li><b>Collaborate</b> remote-first with Australian stakeholders on a Git/pull-request workflow, using Agile
+        and AI-assisted development daily.</li>
       </ul>
     </div>
 
@@ -299,12 +297,12 @@
         <span class="exp-when">04/2024 — 04/2025</span>
       </div>
       <ul class="bullets">
-        <li><b>Led</b> the migration of a nested, multi-package CodeIgniter codebase to Laravel, re-implementing
-        business logic shared across multiple internal projects.</li>
-        <li><b>Shipped</b> the migration to production with <b>zero</b> breaking changes for dependent projects and
-        <b>no</b> mobile release required, by holding the REST API contract unchanged.</li>
-        <li><b>Improved</b> structure, testing readiness, and maintainability as part of the migration rather than as
-        a follow-up.</li>
+        <li><b>Led</b> migration of a nested, multi-package CodeIgniter codebase to Laravel, re-implementing logic
+        shared across multiple internal projects.</li>
+        <li><b>Shipped</b> it to production with <b>zero</b> breaking changes for dependants and <b>no</b> mobile
+        release, by holding the REST API contract unchanged.</li>
+        <li><b>Improved</b> structure, testing readiness and maintainability within the migration, not as a
+        follow-up.</li>
         <li><b>Balanced</b> planned feature delivery against production support across Agile sprints.</li>
       </ul>
     </div>
@@ -315,14 +313,14 @@
         <span class="exp-when">06/2022 — 04/2024</span>
       </div>
       <ul class="bullets">
-        <li><b>Architected</b> <b>2 platforms from scratch</b> — Clinoa, a dental EMR, and Fishball ERP, a
-        manufacturing and inventory system — and owned both through to production support.</li>
-        <li><b>Designed</b> Clinoa's MySQL schema and role-based access model, enforced identically across
-        <b>3 clients</b>: the admin panel, the patient app, and the doctor app.</li>
-        <li><b>Modelled</b> an ERP spanning raw materials, storage, production, packaging, and delivery, with separate
-        B2B and B2C apps and a driver packaging-and-tracking system.</li>
+        <li><b>Architected</b> <b>2 platforms from scratch</b> — Clinoa (dental EMR) and Fishball ERP
+        (manufacturing/inventory) — owning both through to production support.</li>
+        <li><b>Designed</b> Clinoa's MySQL schema and RBAC model, enforced identically across <b>3 clients</b>:
+        admin panel, patient app, doctor app.</li>
+        <li><b>Modelled</b> an ERP spanning raw materials, storage, production, packaging and delivery, with separate
+        B2B and B2C apps and driver packaging-and-tracking.</li>
         <li><b>Modernised</b> <b>2 applications from Laravel 6 to Laravel 8</b> (GroceryMart, Service get4Fix),
-        improving access control and adding a consent-gated privacy model between customers and service agents.</li>
+        strengthening access control with a consent-gated privacy model between customers and service agents.</li>
         <li><b>Built</b> location-based appointment and event-discovery REST APIs for TopAlliance.</li>
       </ul>
     </div>
@@ -333,8 +331,8 @@
         <span class="exp-when">10/2020 — 06/2022</span>
       </div>
       <ul class="bullets">
-        <li><b>Kept</b> development skills current through a career break (maternity leave) by contributing to the
-        Airmath (AIRM) mobile app as a freelance developer, alongside tutoring work.</li>
+        <li><b>Kept</b> development skills current through a career break (maternity leave), contributing to the
+        Airmath (AIRM) mobile app as a freelance developer alongside tutoring.</li>
       </ul>
     </div>
 
@@ -355,15 +353,15 @@
       </div>
       <ul class="bullets">
         <li><b>Owned</b> SchoolSoftERP's flagship marks module for <b>2 years</b> — exams, question papers, student
-        marks, and pivot tables across multiple academic years.</li>
+        marks and pivot tables across academic years.</li>
         <li><b>Redesigned</b> the schema and foreign-key model under a live platform, then built fresh REST APIs, the
-        mobile backend, and the full admin frontend on top of it.</li>
+        mobile backend and the full admin frontend on it.</li>
         <li><b>Rebuilt</b> a local freight-rate tool into a multi-carrier global shipping-rate estimator, driving a
         <b>~75% lift</b> in the client's transaction volume.</li>
         <li><b>Launched</b> the platform's <b>first</b> Firebase push notifications; earned <b>Employee of the
         Month</b>.</li>
         <li><b>Migrated</b> <b>hundreds of pages</b> from Core PHP to WordPress with custom themes and third-party
-        APIs, shipped the e-card feature, and handled the live launch.</li>
+        APIs, shipped the e-card feature and ran the live launch.</li>
       </ul>
     </div>
   </section>
@@ -373,24 +371,25 @@
 
     <div class="proj-item">
       <div class="proj-head">
+        <span class="proj-title">AI Agent + Jira Integration</span>
+        <span class="proj-status" style="color:var(--slate)">prototype</span>
+      </div>
+      <p>Automated issue triage using LLM agent patterns — classification, tool-calling, and structured output — so
+      routing decisions return machine-readable and verifiable rather than as free text. Paired with a Python
+      support-agent prototype built around clean OOP design so behaviour is testable rather than prompt-dependent.</p>
+      <div class="stack"><b>Stack</b> — Python · LLM agent patterns · Jira API · OOP</div>
+    </div>
+
+    <div class="proj-item">
+      <div class="proj-head">
         <span class="proj-title">Automated Changelog Pipeline</span>
         <span class="proj-status">in production</span>
       </div>
       <p>Merge to main triggers a GitHub Action that extracts commits since the last successful production release,
       formats a grouped changelog, writes it to a living Confluence "Releases" page via REST API, and notifies the team
-      through a Cloudflare Worker — then the Railway deploy proceeds. Environment-aware and best-effort by design: the
-      changelog is non-critical, so failures retry and alert rather than block the deploy.</p>
-      <div class="stack"><b>Stack</b> — GitHub Actions · Confluence REST API · Cloudflare Workers · Railway</div>
-    </div>
-
-    <div class="proj-item">
-      <div class="proj-head">
-        <span class="proj-title">Practice Self-Compassion — Meditation Platform</span>
-        <span class="proj-status">in active development</span>
-      </div>
-      <p>Rebuilt the backend from CodeIgniter to Laravel end to end — API and schema migration — then grew the frontend
-      into a full course-creation and course-study platform with blogs, audio practices, and teacher profiles.</p>
-      <div class="stack"><b>Stack</b> — Laravel · MySQL · REST API · Railway</div>
+      through a Cloudflare Worker — then the Railway deploy proceeds. Environment-aware and best-effort by design:
+      failures retry and alert rather than block the deploy.</p>
+      <div class="stack"><b>Stack</b> — GitHub Actions · Confluence REST API · Cloudflare Workers · Railway · CI/CD</div>
     </div>
 
     <div class="proj-item">
@@ -398,39 +397,9 @@
         <span class="proj-title">Clinoa — Dental EMR &amp; Scheduling</span>
         <span class="proj-status">live</span>
       </div>
-      <p>Owned the architecture and UI/UX for a dental practice's admin site, marketing site, and patient/doctor mobile
-      APIs, with role-based access enforced across the admin panel and the Flutter app.</p>
+      <p>Owned the clinical data model, the role-based access layer, the admin and marketing sites, and the REST APIs
+      behind the Flutter patient and doctor apps — one permission model enforced identically across all three clients.</p>
       <div class="stack"><b>Stack</b> — Laravel · MySQL · RBAC · REST API · Flutter</div>
-    </div>
-
-    <div class="proj-item">
-      <div class="proj-head">
-        <span class="proj-title">MyOffice — Legacy Platform Migration</span>
-        <span class="proj-status" style="color:var(--slate)">shipped</span>
-      </div>
-      <p>Migrated a nested, multi-package CodeIgniter codebase to Laravel, re-implementing logic shared across several
-      internal projects — delivered into production with the API contract held, so the Flutter client needed no release.</p>
-      <div class="stack"><b>Stack</b> — Laravel · CodeIgniter → Laravel · Eloquent</div>
-    </div>
-
-    <div class="proj-item">
-      <div class="proj-head">
-        <span class="proj-title">AI Agent + Jira Integration</span>
-        <span class="proj-status" style="color:var(--slate)">prototype</span>
-      </div>
-      <p>Automated issue workflows using AI agent patterns — classification, tool-calling, and structured output — to
-      cut manual triage. Paired with a Python support-agent prototype built around clean OOP design.</p>
-      <div class="stack"><b>Stack</b> — Python · AI agent patterns · Jira API</div>
-    </div>
-
-    <div class="proj-item">
-      <div class="proj-head">
-        <span class="proj-title">Rate Shopper — Shipping Rate Estimator</span>
-        <span class="proj-status" style="color:var(--slate)">shipped</span>
-      </div>
-      <p>Rebuilt a local freight-rate tool into a multi-carrier global shipping-rate estimator, driving roughly a 75%
-      lift in the client's transaction volume.</p>
-      <div class="stack"><b>Stack</b> — PHP · Rate engine · Third-party carrier APIs</div>
     </div>
   </section>
 
@@ -439,31 +408,26 @@
     <div class="skills-grid">
       <div class="k">Languages</div><div class="v">PHP, JavaScript (ES6+), TypeScript, Python, SQL, HTML5, CSS3, Dart</div>
       <div class="k">Frameworks</div><div class="v">Laravel, Symfony, CodeIgniter, Node.js, Express.js, React, Next.js, FastAPI, Flutter, Bootstrap, jQuery</div>
-      <div class="k">Databases &amp; SQL</div><div class="v">MySQL, SQL, Eloquent ORM, relational schema design, normalisation, foreign keys, indexing, query optimisation, database migrations, data integrity</div>
+      <div class="k">Databases &amp; SQL</div><div class="v">MySQL, SQL, Redis, Eloquent ORM, relational schema design, normalisation, foreign keys, indexing, query optimisation, database migrations, caching, queues, data integrity</div>
       <div class="k">APIs &amp; Architecture</div><div class="v">REST API design, API versioning, backward-compatible contracts, MVC, OOP, RBAC, authentication &amp; authorisation, token-based auth, webhooks, Firebase, third-party integrations</div>
-      <div class="k">DevOps &amp; Delivery</div><div class="v">Git, GitHub, GitHub Actions, CI/CD, Railway, Cloudflare Workers, Linux, Jira, Confluence, Agile, Scrum, code review, pull-request workflow, release automation, production support</div>
+      <div class="k">Testing &amp; Quality</div><div class="v">PHPUnit, unit testing, integration testing, test coverage, regression testing, code review, debugging, production support</div>
+      <div class="k">DevOps &amp; Delivery</div><div class="v">Git, GitHub, GitHub Actions, CI/CD, Docker, Railway, Cloudflare Workers, Linux, Jira, Confluence, Agile, Scrum, code review, pull-request workflow, release automation, production support</div>
       <div class="k">AI Engineering</div><div class="v">LLM agent patterns (classification, tool-calling, structured output), AI-assisted development (Claude, GitHub Copilot, OpenAI Codex, Augment, Grok), prompt design, agent guardrails</div>
       <div class="k">Frontend &amp; UI</div><div class="v">Responsive design, accessible UI, cross-browser layout, component-driven development, Figma to HTML</div>
       <div class="k">Professional</div><div class="v">Written and verbal communication with non-technical stakeholders, technical documentation, remote collaboration across time zones, technical leadership, requirement gathering, stakeholder alignment, mentoring through code review, problem solving</div>
-      <div class="k">Growing into</div><div class="v">Go, Angular, Docker, Kubernetes (GKE), GCP, observability tooling</div>
+      <div class="k">Growing into</div><div class="v">Go, Angular, Kubernetes (GKE), GCP, observability tooling</div>
     </div>
   </section>
 
   <section>
     <h2><span>//</span> certifications</h2>
     <ul class="bullets">
-      <li><b>HackerRank — Software Engineer</b> (Role Certificate) &mdash; problem solving, SQL, and REST API.
-      <span class="mono" style="font-size:0.82em">hackerrank.com/certificates/db8485a931e5</span></li>
-      <li><b>HackerRank — SQL (Intermediate)</b>
-      <span class="mono" style="font-size:0.82em">hackerrank.com/certificates/726606d007d0</span></li>
-      <li><b>HackerRank — SQL (Basic)</b>
-      <span class="mono" style="font-size:0.82em">hackerrank.com/certificates/8ffbdbacf3cb</span></li>
-      <li><b>HackerRank — JavaScript (Basic)</b>
-      <span class="mono" style="font-size:0.82em">hackerrank.com/certificates/bf101a3593e7</span></li>
-      <li><b>HackerRank — Problem Solving (Basic)</b>
-      <span class="mono" style="font-size:0.82em">hackerrank.com/certificates/d471ba444775</span></li>
-      <li><b>GeeksforGeeks &times; OpenAI — Build with Codex</b> (Certificate of Completion) &mdash; built and shipped a
-      project using OpenAI Codex.</li>
+      <li><b>HackerRank — Software Engineer</b> (Role Certificate) &mdash; problem solving, SQL, REST API. <span class="mono" style="font-size:0.82em">hackerrank.com/certificates/db8485a931e5</span></li>
+      <li><b>HackerRank — SQL (Intermediate)</b> <span class="mono" style="font-size:0.82em">hackerrank.com/certificates/726606d007d0</span></li>
+      <li><b>HackerRank — SQL (Basic)</b> <span class="mono" style="font-size:0.82em">hackerrank.com/certificates/8ffbdbacf3cb</span></li>
+      <li><b>HackerRank — JavaScript (Basic)</b> <span class="mono" style="font-size:0.82em">hackerrank.com/certificates/bf101a3593e7</span></li>
+      <li><b>HackerRank — Problem Solving (Basic)</b> <span class="mono" style="font-size:0.82em">hackerrank.com/certificates/d471ba444775</span></li>
+      <li><b>GeeksforGeeks &times; OpenAI — Build with Codex</b> (Certificate of Completion) &mdash; shipped a project using OpenAI Codex.</li>
     </ul>
   </section>
 
