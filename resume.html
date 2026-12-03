@@ -261,9 +261,10 @@
     schema design, REST APIs, and the interfaces on them — in PHP (Laravel, CodeIgniter, Symfony), Node.js and MySQL.
     Led <b>3 production migrations</b> of live services between frameworks with API contracts preserved. Designs
     access control as a first-class constraint on sensitive records (RBAC, consent-gated access, regulated student and
-    clinical data). Builds with AI-assisted development and LLM agent patterns — classification, tool-calling,
-    structured output — holding generated code to the same review bar, and owns the CI/CD release automation that
-    ships it. Delivers remotely with Git, pull-request review and Agile teams. HackerRank-certified Software Engineer
+    clinical data). Current work serves <b>10,000+ active subscribers</b>; an earlier platform handled
+    <b>6,000+ student records a year</b> across <b>13 school branches</b>. Builds with AI-assisted development and LLM
+    agent patterns — classification, tool-calling, structured output — holding generated code to the same review bar,
+    and owns the CI/CD release automation that ships it. Delivers remotely with Git, pull-request review and Agile teams. HackerRank-certified Software Engineer
     and SQL (Intermediate).</p>
   </section>
 
@@ -279,6 +280,8 @@
         deployment, production support.</li>
         <li><b>Migrated</b> the Practice Self-Compassion backend from CodeIgniter to Laravel, then grew the frontend
         into a full course-creation and course-study platform (blogs, audio practices, teacher profiles).</li>
+        <li><b>Design and ship</b> new feature systems end-to-end — proof of concept, system design, UI design, build,
+        and production release — <b>4 feature systems</b> so far: courseware, meetings, articles, and practices.</li>
         <li><b>Built</b> USPP, an internal API service owning the <b>subscription, user-access and cross-platform
         sync logic</b> shared by <b>2 products</b> (Practice Self-Compassion and JKZ) — deployed and released
         independently of both, and called over HTTP by web and mobile clients so entitlements and user state stay
@@ -286,11 +289,13 @@
         <li><b>Integrated</b> <b>RevenueCat</b> to reconcile subscriptions across <b>3 billing sources</b> — Google
         Play, the Apple App Store and Stripe — behind a single entitlement model, so a purchase made on any platform
         unlocks access on all of them.</li>
+        <li><b>Wired</b> Practice Self-Compassion into <b>2 shared services</b> — authentication and subscription sync —
+        moving identity and entitlement off the product and onto the common service layer.</li>
         <li><b>Automated</b> release notes on <b>every production deploy</b>: a GitHub Action parses commits and PR
         titles, writes the changelog to Confluence via REST API, and fires a Cloudflare Workers notification with
         retries and alerting — manual changelog writing cut to <b>zero</b>, never blocking the Railway deploy.</li>
-        <li><b>Ship and maintain</b> the JKZ B2B Teams subscription portal and marketing site — feature delivery,
-        stability, reliability.</li>
+        <li><b>Ship and maintain</b> the JKZ B2B Teams subscription portal and marketing site, serving
+        <b>10,000+ active subscribers</b> — feature delivery, stability, reliability.</li>
         <li><b>Modernised</b> Hjärnfokus Flutter backend integrations across major version boundaries, replacing
         deprecated packages.</li>
         <li><b>Collaborate</b> remote-first with Australian stakeholders on a Git/pull-request workflow, using Agile
@@ -324,8 +329,8 @@
         (manufacturing/inventory) — owning both through to production support.</li>
         <li><b>Designed</b> Clinoa's MySQL schema and RBAC model, enforced identically across <b>3 clients</b>:
         admin panel, patient app, doctor app.</li>
-        <li><b>Modelled</b> an ERP spanning raw materials, storage, production, packaging and delivery, with separate
-        B2B and B2C apps and driver packaging-and-tracking.</li>
+        <li><b>Modelled</b> an ERP across <b>5 supply-chain stages</b> — raw materials, storage, production, packaging,
+        delivery — with separate B2B and B2C apps and driver packaging-and-tracking.</li>
         <li><b>Modernised</b> <b>2 applications from Laravel 6 to Laravel 8</b> (GroceryMart, Service get4Fix),
         strengthening access control with a consent-gated privacy model between customers and service agents.</li>
         <li><b>Built</b> location-based appointment and event-discovery REST APIs for TopAlliance.</li>
@@ -360,11 +365,15 @@
       </div>
       <ul class="bullets">
         <li><b>Owned</b> SchoolSoftERP's flagship marks module for <b>2 years</b> — exams, question papers, student
-        marks and pivot tables across academic years.</li>
-        <li><b>Redesigned</b> the schema and foreign-key model under a live platform, then built fresh REST APIs, the
-        mobile backend and the full admin frontend on it.</li>
-        <li><b>Rebuilt</b> a local freight-rate tool into a multi-carrier global shipping-rate estimator, driving a
-        <b>~75% lift</b> in the client's transaction volume.</li>
+        marks and pivot tables across academic years — used by teachers across <b>13 school branches</b> and handling
+        <b>6,000+ student records a year</b>.</li>
+        <li><b>Enforced</b> role-based access across <b>4 user types</b> — teachers, management, admin and
+        superadmin — with parents reading results through the mobile app.</li>
+        <li><b>Redesigned</b> the schema and foreign-key model under a live platform, then built <b>3 surfaces</b> on
+        it: fresh REST APIs, the mobile backend, and the full admin frontend.</li>
+        <li><b>Rebuilt</b> a local freight-rate tool into a multi-carrier international shipping-rate estimator as a
+        graduate engineer, integrating <b>4 major carrier APIs</b> (FedEx, DHL, USPS and others) to return live
+        international shipment options — driving a <b>~75% lift</b> in the client's transaction volume.</li>
         <li><b>Launched</b> the platform's <b>first</b> Firebase push notifications; earned <b>Employee of the
         Month</b>.</li>
         <li><b>Migrated</b> <b>hundreds of pages</b> from Core PHP to WordPress with custom themes and third-party
