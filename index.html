@@ -451,6 +451,7 @@
             <p class="role-note">Full-stack across three products for a meditation and mindfulness company.</p>
             <ul class="proj-list">
               <li><b>Practice Self-Compassion (MSC).</b> Rebuilt the backend from CodeIgniter to Laravel end to end — full API and schema migration — then grew the frontend from a minimal shell into a complete course-creation and course-study platform with blogs, audio practices, and teacher profiles. Still actively building this one.</li>
+              <li><b>USPP.</b> Built an internal API service holding business logic shared by two products — deployed and released independently of both and called over HTTP, so the shared rules live in one service rather than being duplicated per project.</li>
               <li><b>Jon Kabat-Zinn Meditations (JKZ).</b> Marketing site and the Teams portal — its B2B subscriptions product — handling ongoing improvements and bug fixes.</li>
               <li><b>Automated changelog pipeline.</b> Built the release-notes automation that runs on every production deploy — a GitHub Action parses commits and PR titles, writes a formatted changelog to Confluence via REST API, and fires a Cloudflare Workers notification before the Railway deploy proceeds. Environment-aware, with retries and alerting, and non-blocking by design so a changelog failure never stops a release.</li>
               <li><b>Hjärnfokus.</b> Upgraded the Flutter app across major version boundaries, auditing and replacing outdated dependencies for compatibility.</li>
