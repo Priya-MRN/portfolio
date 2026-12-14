@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Priyadharshini Arumugam — Video Portfolio</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0B0B14; color: #C7C7DA;
+         font: 15px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  main { width: min(100% - 32px, 1280px); }
+  video { width: 100%; aspect-ratio: 16 / 9; display: block; border-radius: 12px; background: #000;
+          box-shadow: 0 40px 90px -40px rgba(124, 44, 255, .5); }
+  p { margin: 14px 2px 0; color: #8B90A8; }
+  a { color: #9C7BFF; }
+</style>
+</head>
+<body>
+<main>
+  <!-- Uses the caption-free render plus a toggleable subtitle track. Run `npm run render:clean && npm run captions` first. -->
+  <video controls playsinline preload="metadata" src="out/portfolio-no-captions.mp4">
+    <track kind="captions" srclang="en" label="English" src="out/portfolio.vtt" default>
+  </video>
+  <p>Priyadharshini Arumugam · Full-Stack Software Engineer · <a href="https://priya-mrn.github.io/portfolio/">priya-mrn.github.io/portfolio</a></p>
+</main>
+</body>
+</html>

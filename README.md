@@ -163,6 +163,7 @@ A static site, no build step — open `index.html` directly or serve the folder.
 | `Priyadharshini_Arumugam_Resume.pdf` | Downloadable résumé (2 pages), generated from `resume.html` |
 | `Priyadharshini_Arumugam_CV.pdf` | Downloadable CV (4 pages), generated from `cv.html` |
 | `build-pdf.ps1` | Regenerates both PDFs from the HTML |
+| `video/` | Video portfolio (Remotion), separate from the site — see [`video/README.md`](video/README.md) |
 
 Both document pages carry a print stylesheet, so the PDFs match the pages exactly — no separate source to
 keep in sync. After editing `resume.html` or `cv.html`, regenerate and commit the PDFs:

@@ -1,0 +1,52 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.000
+Hi, I'm Priyadharshini Arumugam — a full-stack software engineer.
+
+00:00:04.400 --> 00:00:07.600
+I build backends that don't keep you up at night.
+
+00:00:07.900 --> 00:00:12.100
+I trained in biomedical engineering, then moved into software in 2018.
+
+00:00:12.500 --> 00:00:17.100
+Since then, six-plus years turning ambiguous requirements into systems that hold up in production.
+
+00:00:17.500 --> 00:00:22.100
+Biomedical engineering mostly taught me to be suspicious of systems that look like they're working.
+
+00:00:22.400 --> 00:00:26.000
+My core stack is PHP and Laravel, with JavaScript and MySQL.
+
+00:00:26.300 --> 00:00:29.800
+REST APIs and Redis on the backend; Docker and GitHub Actions for delivery.
+
+00:00:30.100 --> 00:00:33.600
+And payments — Stripe and RevenueCat behind real subscription logic.
+
+00:00:33.900 --> 00:00:39.300
+What I build: SaaS platforms, API services, and subscription and payment systems.
+
+00:00:39.700 --> 00:00:45.100
+Dynamic web applications, and learning and course platforms.
+
+00:00:45.300 --> 00:00:50.700
+Practice Self-Compassion: I rebuilt the backend from CodeIgniter to Laravel, then grew it into a full course platform.
+
+00:00:51.300 --> 00:00:56.700
+USPP: a shared service keeping subscriptions and access in sync across two products, on mobile and web.
+
+00:00:57.300 --> 00:01:02.700
+An automated changelog pipeline that writes release notes on every production deploy — without ever blocking it.
+
+00:01:03.300 --> 00:01:08.700
+Clinoa, a dental EMR: one role-based permission model across the admin site and the patient and doctor apps.
+
+00:01:09.300 --> 00:01:14.700
+MyOffice: a nested CodeIgniter codebase migrated to Laravel, with no release needed on the Flutter client.
+
+00:01:14.900 --> 00:01:19.900
+I'm always happy to talk backend architecture, API design, or a legacy codebase that needs a careful rebuild.
+
+00:01:20.300 --> 00:01:23.900
+Let's build something.

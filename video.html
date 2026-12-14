@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Priyadharshini Arumugam — Full-Stack Software Engineer. An 85-second video portfolio: journey, stack, and featured projects.">
+<title>Video Portfolio — Priyadharshini Arumugam</title>
+<meta property="og:title" content="Video Portfolio — Priyadharshini Arumugam">
+<meta property="og:type" content="video.other">
+<meta property="og:image" content="https://priya-mrn.github.io/portfolio/assets/video/poster.jpg">
+<meta property="og:video" content="https://priya-mrn.github.io/portfolio/assets/video/portfolio.mp4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@1,6..72,300..400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0B14; --ink:#F1F1F8; --soft:#C7C7DA; --slate:#8B90A8; --line:#2C2C42;
+    --violet:#9C7BFF; --violet-fill:#7C2CFF; --green-fill:#059669; --orange-fill:#A9791C;
+  }
+  *{ box-sizing:border-box; }
+  body{
+    margin:0; min-height:100vh; background:var(--bg); color:var(--ink);
+    font-family:"Bricolage Grotesque", system-ui, sans-serif;
+    background-image:
+      radial-gradient(700px circle at 15% 10%, rgba(124,44,255,.18), transparent 65%),
+      radial-gradient(600px circle at 90% 90%, rgba(5,150,105,.10), transparent 65%);
+  }
+  a{ color:inherit; }
+  a:focus-visible{ outline:2px solid var(--violet-fill); outline-offset:3px; }
+  .topbar{ height:4px; background:linear-gradient(90deg, var(--violet-fill), var(--green-fill), var(--orange-fill)); }
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 clamp(16px, 4vw, 40px); }
+  header{ display:flex; justify-content:space-between; align-items:center; gap:16px; padding:18px 0; flex-wrap:wrap; }
+  .brand{ font-weight:700; text-decoration:none; }
+  .brand span{ color:var(--violet-fill); }
+  .back{ font-family:"JetBrains Mono", monospace; font-size:.82rem; color:var(--soft); text-decoration:none; }
+  .back:hover{ color:var(--violet); }
+  main{ padding:clamp(20px, 5vw, 56px) 0 64px; }
+  .eyebrow{ font-family:"JetBrains Mono", monospace; font-size:.82rem; color:var(--violet); margin:0 0 10px; }
+  h1{ font-size:clamp(1.8rem, 4.5vw, 3rem); line-height:1.05; margin:0 0 10px; }
+  .lede{ font-family:"Newsreader", Georgia, serif; font-style:italic; font-size:clamp(1.05rem, 2vw, 1.25rem); color:var(--soft); margin:0 0 28px; }
+  .player{ position:relative; border-radius:14px; overflow:hidden; border:1px solid var(--line);
+           box-shadow:0 40px 90px -40px rgba(124,44,255,.55); background:#000; }
+  video{ display:block; width:100%; height:auto; aspect-ratio:16/9; }
+  .meta{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px 24px; margin-top:18px;
+         font-family:"JetBrains Mono", monospace; font-size:.8rem; color:var(--slate); }
+  .links{ display:flex; flex-wrap:wrap; gap:10px 20px; }
+  .links a{ text-decoration:none; color:var(--soft); }
+  .links a:hover{ color:var(--violet); }
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+<div class="wrap">
+  <header>
+    <a class="brand" href="index.html">priya<span>.</span>dev</a>
+    <a class="back" href="index.html">← back to portfolio</a>
+  </header>
+  <main>
+    <p class="eyebrow">// video portfolio</p>
+    <h1>Priyadharshini Arumugam</h1>
+    <p class="lede">Full-Stack Software Engineer — my journey, stack, and featured projects in 85 seconds.</p>
+    <div class="player">
+      <video controls playsinline preload="metadata" poster="assets/video/poster.jpg" width="1920" height="1080">
+        <source src="assets/video/portfolio.mp4" type="video/mp4">
+        <track kind="captions" srclang="en" label="English" src="assets/video/portfolio.vtt" default>
+        Your browser can't play this video. <a href="assets/video/portfolio.mp4">Download the MP4</a>.
+      </video>
+    </div>
+    <div class="meta">
+      <span>1080p · 85s · captions on (CC to toggle)</span>
+      <div class="links">
+        <a href="assets/video/portfolio.mp4" download>Download MP4 ↓</a>
+        <a href="https://github.com/Priya-MRN" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/priyadharshini-arumugam-a43973229" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="mailto:priyadharshiniarumugam52@gmail.com">Email</a>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

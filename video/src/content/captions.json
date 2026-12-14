@@ -1,0 +1,27 @@
+{
+  "_note": "Voiceover script and captions in one place. 'from'/'to' are seconds from the START OF THAT SCENE. Scene ids match timeline.json. Run `npm run captions` to export SRT/VTT.",
+  "lines": [
+    { "scene": "intro", "from": 0.6, "to": 4.0, "text": "Hi, I'm Priyadharshini Arumugam — a full-stack software engineer." },
+    { "scene": "intro", "from": 4.4, "to": 7.6, "text": "I build backends that don't keep you up at night." },
+
+    { "scene": "journey", "from": 0.4, "to": 4.6, "text": "I trained in biomedical engineering, then moved into software in 2018." },
+    { "scene": "journey", "from": 5.0, "to": 9.6, "text": "Since then, six-plus years turning ambiguous requirements into systems that hold up in production." },
+    { "scene": "journey", "from": 10.0, "to": 14.6, "text": "Biomedical engineering mostly taught me to be suspicious of systems that look like they're working." },
+
+    { "scene": "tech", "from": 0.4, "to": 4.0, "text": "My core stack is PHP and Laravel, with JavaScript and MySQL." },
+    { "scene": "tech", "from": 4.3, "to": 7.8, "text": "REST APIs and Redis on the backend; Docker and GitHub Actions for delivery." },
+    { "scene": "tech", "from": 8.1, "to": 11.6, "text": "And payments — Stripe and RevenueCat behind real subscription logic." },
+
+    { "scene": "build", "from": 0.4, "to": 5.8, "text": "What I build: SaaS platforms, API services, and subscription and payment systems." },
+    { "scene": "build", "from": 6.2, "to": 11.6, "text": "Dynamic web applications, and learning and course platforms." },
+
+    { "scene": "projects", "from": 0.3, "to": 5.7, "text": "Practice Self-Compassion: I rebuilt the backend from CodeIgniter to Laravel, then grew it into a full course platform." },
+    { "scene": "projects", "from": 6.3, "to": 11.7, "text": "USPP: a shared service keeping subscriptions and access in sync across two products, on mobile and web." },
+    { "scene": "projects", "from": 12.3, "to": 17.7, "text": "An automated changelog pipeline that writes release notes on every production deploy — without ever blocking it." },
+    { "scene": "projects", "from": 18.3, "to": 23.7, "text": "Clinoa, a dental EMR: one role-based permission model across the admin site and the patient and doctor apps." },
+    { "scene": "projects", "from": 24.3, "to": 29.7, "text": "MyOffice: a nested CodeIgniter codebase migrated to Laravel, with no release needed on the Flutter client." },
+
+    { "scene": "closing", "from": 0.4, "to": 5.4, "text": "I'm always happy to talk backend architecture, API design, or a legacy codebase that needs a careful rebuild." },
+    { "scene": "closing", "from": 5.8, "to": 9.4, "text": "Let's build something." }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "transitionSeconds": 0.5,
+  "scenes": [
+    { "id": "intro", "seconds": 8, "voiceover": null },
+    { "id": "journey", "seconds": 15, "voiceover": null },
+    { "id": "tech", "seconds": 12, "voiceover": null },
+    { "id": "build", "seconds": 12, "voiceover": null },
+    { "id": "projects", "seconds": 30, "voiceover": null },
+    { "id": "closing", "seconds": 10, "voiceover": null }
+  ],
+  "music": {
+    "src": null,
+    "volume": 0.22,
+    "volumeUnderVoiceover": 0.1,
+    "fadeSeconds": 2
+  }
+}

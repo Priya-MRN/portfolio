@@ -1,0 +1,27 @@
+{
+  "name": "portfolio-video",
+  "private": true,
+  "description": "Cinematic video portfolio for Priyadharshini Arumugam (Remotion). Separate from the static site.",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render Portfolio out/portfolio.mp4",
+    "render:clean": "remotion render PortfolioClean out/portfolio-no-captions.mp4",
+    "captions": "node scripts/make-captions.mjs",
+    "still": "remotion still Portfolio out/still.png --frame=150",
+    "build": "npm run render && npm run captions",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.549",
+    "@remotion/google-fonts": "^4.0.549",
+    "@remotion/transitions": "^4.0.549",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2"
+  }
+}
