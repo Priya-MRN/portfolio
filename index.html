@@ -185,13 +185,12 @@
     display:flex; align-items:center; justify-content:center;
     overflow:visible;
   }
-  .avatar-badge{
-    width:128px; height:128px; border-radius:50%;
-    background:rgba(255,255,255,0.08);
-    border:2px solid rgba(255,255,255,0.35);
-    display:flex; align-items:center; justify-content:center;
-    font-family:"Bricolage Grotesque", sans-serif; font-weight:700; font-size:2.4rem; color:#fff;
+  .hero-photo picture{ position:absolute; inset:10px; border-radius:14px; overflow:hidden; display:block; }
+  .hero-photo .portrait{
+    width:100%; height:100%; object-fit:cover; object-position:50% 30%; display:block;
+    transition:transform .6s ease;
   }
+  .hero-photo:hover .portrait{ transform:scale(1.04); }
   .floating-chip{
     position:absolute; left:-16px; bottom:24px;
     background:var(--surface); color:var(--ink);
@@ -533,9 +532,9 @@
   .chip:hover{ transform:translateY(-2px); background:color-mix(in srgb, var(--t) 20%, transparent); }
   .award{ transition:transform .25s ease, box-shadow .25s ease; }
   .award:hover{ transform:translateY(-4px); box-shadow:0 18px 36px -20px var(--card-accent, var(--violet-fill)); }
-  .orch img{ transition:transform .5s ease; }
+  .orch .cert{ transition:transform .5s ease; }
   .orch{ overflow:hidden; }
-  .orch:hover img{ transform:scale(1.03) rotate(-0.6deg); }
+  .orch:hover .cert{ transform:scale(1.03) rotate(-0.6deg); }
   .edu-card{ transition:transform .25s ease, border-color .25s ease; }
   .edu-card:hover{ transform:translateY(-3px); border-color:color-mix(in srgb, var(--green) 50%, var(--line)); }
   .edu-mark{ transition:transform .4s cubic-bezier(.3,1.5,.5,1); }
@@ -544,12 +543,11 @@
   .btn:hover{ transform:translateY(-2px); }
   .hero-photo{ transition:transform .4s ease; }
   .hero-photo:hover{ transform:rotate(-1.5deg) scale(1.01); }
-  .avatar-badge{ animation:floaty 6s ease-in-out infinite; }
   @keyframes floaty{ 50%{ transform:translateY(-8px); } }
   .floating-chip .dot{ animation:pulse-dot 2s ease-out infinite; }
   @keyframes pulse-dot{ 0%{ box-shadow:0 0 0 0 color-mix(in srgb, var(--green-fill) 60%, transparent); } 100%{ box-shadow:0 0 0 9px transparent; } }
   @media (prefers-reduced-motion: reduce){
-    .avatar-badge, .floating-chip .dot{ animation:none; }
+    .floating-chip .dot{ animation:none; }
   }
 
   /* deep dive */
@@ -579,7 +577,7 @@
 
   .orch{ display:grid; grid-template-columns:minmax(0,1.1fr) 1fr; gap:clamp(20px,4vw,40px); align-items:center;
          background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:18px; margin-bottom:16px; }
-  .orch img{ width:100%; height:auto; border-radius:4px; display:block; }
+  .orch .cert, .orch .cert img{ width:100%; height:auto; border-radius:4px; display:block; }
   .orch .kind{ font-family:"JetBrains Mono", monospace; font-size:0.72rem; color:var(--green); text-transform:uppercase; letter-spacing:0.06em; }
   .orch h3{ font-family:"Bricolage Grotesque", sans-serif; font-weight:800; font-size:clamp(1.5rem,3vw,2.1rem); margin:8px 0 10px; line-height:1.1; }
   .orch h3 span{ font-family:"JetBrains Mono", monospace; font-size:0.8rem; font-weight:500; color:var(--green); border:1px solid color-mix(in srgb, var(--green) 40%, transparent); border-radius:999px; padding:3px 10px; vertical-align:middle; white-space:nowrap; }
@@ -774,8 +772,12 @@
         </div>
       </div>
       <div class="hero-photo">
-        <div class="avatar-badge">PA</div>
-        <div class="floating-chip"><span class="dot" aria-hidden="true"></span>Open to remote work</div>
+        <picture>
+          <source srcset="assets/profile.webp" type="image/webp">
+          <img class="portrait" src="assets/profile.jpg" width="640" height="800" fetchpriority="high"
+               alt="Portrait of Priyadharshini Arumugam">
+        </picture>
+        <div class="floating-chip"><span class="dot" aria-hidden="true"></span>Open to global opportunities</div>
       </div>
     </section>
 
@@ -832,7 +834,7 @@
           suspicious of systems that look like they're working.
         </p>
         <div class="status-card">
-          <div><span class="k">status</span> — <span style="color:var(--green-fill)">open to remote</span></div>
+          <div><span class="k">status</span> — <span style="color:var(--green-fill)">open to global opportunities</span></div>
           <div><span class="k">based_in</span> — <span style="color:var(--violet-fill)">Puducherry, India</span></div>
           <div><span class="k">focus</span> — <span style="color:var(--orange-fill)">Backend &amp; Full-Stack</span></div>
           <div><span class="k">learning</span> — <span style="color:var(--violet-fill)">TypeScript · Next.js · AI engineering</span></div>
@@ -1385,8 +1387,12 @@
       <p class="section-tag orange">// recognition</p>
       <h2 class="section-title">Awards &amp; certifications</h2>
       <div class="orch">
-        <img src="assets/certs/hackerrank-orchestrate-dec-2026.jpg" width="720" height="490" loading="lazy"
-             alt="HackerRank Orchestrate certificate of achievement, December 2026, final rank 604 of 4,459">
+        <picture class="cert">
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/certs/hackerrank-orchestrate-dec-2026.jpg">
+          <source type="image/webp" srcset="assets/certs/hackerrank-orchestrate-dec-2026.webp">
+          <img src="assets/certs/hackerrank-orchestrate-dec-2026.gif" width="720" height="490" loading="lazy"
+               alt="HackerRank Orchestrate certificate of achievement, December 2026, final rank 604 of 4,459">
+        </picture>
         <div>
           <span class="kind">competition · HackerRank Orchestrate · Dec 2026</span>
           <h3>Rank #604 of 4,459 <span>top 14%</span></h3>
@@ -1650,6 +1656,8 @@
       replay.addEventListener('click', run);
     }
   })();
+
+
 
   // flow cards: accent light follows the pointer
   document.querySelectorAll('.flow').forEach(function(card){
