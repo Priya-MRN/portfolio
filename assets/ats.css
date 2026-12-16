@@ -1,0 +1,79 @@
+/* Shared ATS-friendly stylesheet for resume.html and cv.html.
+   Single column, standard fonts, real text and lists, no icons or layout tables,
+   so applicant-tracking systems parse every line in reading order. */
+
+:root{ --ink:#111418; --soft:#2F3540; --muted:#5B6270; --rule:#1F2937; --accent:#4C1D95; }
+
+*{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; }
+body{
+  margin:0; background:#E9EAF0; color:var(--ink);
+  font-family:Calibri, Carlito, "Segoe UI", Arial, Helvetica, sans-serif;
+  font-size:10.5pt; line-height:1.38;
+}
+a{ color:inherit; text-decoration:none; }
+a:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+
+/* screen-only toolbar (hidden in print and in the PDF) */
+.toolbar{
+  max-width:210mm; margin:18px auto 0; padding:0 4px;
+  display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+  font-size:10pt; color:var(--muted);
+}
+.toolbar a{ border-bottom:1px solid currentColor; }
+.toolbar .actions{ display:flex; gap:14px; flex-wrap:wrap; }
+.toolbar .dl{ background:var(--accent); color:#fff; border:none; padding:6px 12px; border-radius:4px; }
+
+.page{
+  max-width:210mm; margin:12px auto 32px; background:#fff;
+  padding:16mm 16mm 14mm; box-shadow:0 2px 14px rgba(0,0,0,.08);
+}
+
+/* header */
+header{ text-align:center; margin-bottom:10px; }
+h1{ font-size:22pt; font-weight:700; letter-spacing:.01em; margin:0; line-height:1.15; }
+.headline{ font-size:11.5pt; font-weight:700; color:var(--accent); margin:3px 0 6px; }
+.contact{ font-size:9.5pt; color:var(--soft); margin:0; }
+.contact span + span::before{ content:" | "; color:var(--muted); }
+
+/* sections */
+h2{
+  font-size:11pt; font-weight:700; text-transform:uppercase; letter-spacing:.06em;
+  color:var(--ink); margin:14px 0 6px; padding-bottom:2px; border-bottom:1.2px solid var(--rule);
+}
+p{ margin:0 0 5px; color:var(--soft); }
+
+/* skills: label + comma list, one line each */
+.skills p{ margin:0 0 3px; }
+.skills b{ color:var(--ink); }
+
+/* experience and projects */
+.role{ margin:0 0 9px; break-inside:avoid-page; }
+.role-head{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
+.role-title{ font-weight:700; color:var(--ink); }
+.role-dates{ white-space:nowrap; font-weight:700; color:var(--ink); }
+.role-org{ font-style:italic; color:var(--muted); margin:0 0 3px; }
+ul{ margin:2px 0 0; padding-left:16px; }
+li{ margin:0 0 2.5px; color:var(--soft); padding-left:2px; }
+li::marker{ color:var(--ink); }
+li b, p b{ color:var(--ink); }
+.stack{ font-size:9.5pt; color:var(--muted); margin:2px 0 0; }
+.note{ font-size:9.5pt; color:var(--muted); font-style:italic; margin:0 0 9px; }
+
+/* deep dives (CV only) */
+.dive{ margin:0 0 10px; break-inside:avoid-page; }
+.dive h3{ font-size:10.5pt; margin:0; color:var(--ink); }
+.dive .label{ font-weight:700; color:var(--ink); }
+
+@page{ size:A4; margin:12mm 13mm; }
+@media print{
+  body{ background:#fff; font-size:10pt; }
+  .toolbar{ display:none !important; }
+  .page{ max-width:none; margin:0; padding:0; box-shadow:none; }
+  a{ color:inherit; }
+}
+@media (max-width:640px){
+  .page{ padding:22px 18px; margin:8px 0 20px; }
+  .role-head{ flex-direction:column; gap:0; }
+  .contact span{ display:inline-block; }
+}

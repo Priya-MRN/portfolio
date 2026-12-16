@@ -9,7 +9,30 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
+  /* default: the video portfolio's dark palette */
   :root{
+    --paper:#0B0B14;
+    --surface:#15152A;
+    --ink:#F1F1F8;
+    --ink-soft:#C7C7DA;
+    --slate:#8B90A8;
+    --line:rgba(241,241,248,0.10);
+    --violet:#9C7BFF;
+    --green:#3FD69A;
+    --orange:#D9A94E;
+    --violet-fill:#7C2CFF;
+    --green-fill:#059669;
+    --orange-fill:#A9791C;
+    --glow-a:rgba(124,44,255,0.20);
+    --glow-b:rgba(5,150,105,0.12);
+    --dots:rgba(241,241,248,0.07);
+    --vignette:rgba(0,0,0,0.55);
+    --shadow: 0 1px 0 var(--line);
+    --radius: 6px;
+    color-scheme: dark;
+  }
+  /* optional light mode */
+  :root[data-theme="light"]{
     --paper:#F5F6FB;
     --surface:#FFFFFF;
     --ink:#15141F;
@@ -17,37 +40,13 @@
     --slate:#6B7086;
     --line:#E1E2F0;
     --violet:#6E3AF2;
-    --green:#0E9C6E;
+    --green:#0E7A57;
     --orange:#8C6B12;
-    --violet-fill:#7C2CFF;
-    --green-fill:#059669;
-    --orange-fill:#A9791C;
-    --shadow: 0 1px 0 var(--line);
-    --radius: 3px;
-  }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --paper:#131320;
-      --surface:#1B1B2E;
-      --ink:#F1F1F8;
-      --ink-soft:#C7C7DA;
-      --slate:#8B90A8;
-      --line:#2C2C42;
-      --violet:#9C7BFF;
-      --green:#3FD69A;
-      --orange:#D9A94E;
-    }
-  }
-  :root[data-theme="dark"]{
-    --paper:#131320;
-    --surface:#1B1B2E;
-    --ink:#F1F1F8;
-    --ink-soft:#C7C7DA;
-    --slate:#8B90A8;
-    --line:#2C2C42;
-    --violet:#9C7BFF;
-    --green:#3FD69A;
-    --orange:#FF9152;
+    --glow-a:rgba(124,44,255,0.10);
+    --glow-b:rgba(5,150,105,0.07);
+    --dots:rgba(21,20,31,0.08);
+    --vignette:transparent;
+    color-scheme: light;
   }
 
   *{box-sizing:border-box;}
@@ -59,9 +58,25 @@
     font-family:"Newsreader", Georgia, "Times New Roman", serif;
     font-optical-sizing:auto;
     line-height:1.55;
-    background-image:radial-gradient(circle at 1px 1px, var(--line) 1px, transparent 0);
-    background-size:26px 26px;
   }
+  /* video backdrop: drifting soft light, faded dot grid, vignette */
+  body::before, body::after{ content:""; position:fixed; inset:0; pointer-events:none; z-index:-1; }
+  body::before{
+    background:
+      radial-gradient(900px circle at var(--gx1,22%) var(--gy1,28%), var(--glow-a), transparent 65%),
+      radial-gradient(800px circle at var(--gx2,78%) var(--gy2,74%), var(--glow-b), transparent 65%);
+  }
+  body::after{
+    background:
+      radial-gradient(ellipse at center, transparent 55%, var(--vignette) 100%),
+      radial-gradient(circle at 1px 1px, var(--dots) 1px, transparent 0) 0 0 / 34px 34px;
+    -webkit-mask-image:radial-gradient(ellipse at center, black 40%, transparent 85%);
+    mask-image:radial-gradient(ellipse at center, black 40%, transparent 85%);
+  }
+  /* scroll reveal (added by script, so content shows without JS) */
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in{ opacity:1; transform:none; }
+  @media (prefers-reduced-motion: reduce){ .reveal{ opacity:1; transform:none; transition:none; } }
   ::selection{ background:var(--violet-fill); color:#fff; }
   a{ color:inherit; }
   a:focus-visible, button:focus-visible, summary:focus-visible{
@@ -132,9 +147,9 @@
   h1.headline{
     font-family:"Bricolage Grotesque", sans-serif;
     font-weight:700;
-    font-size:clamp(2.1rem, 5.4vw, 3.6rem);
+    font-size:clamp(2.2rem, 5.6vw, 3.8rem);
     line-height:1.05;
-    text-transform:uppercase;
+    letter-spacing:-0.01em;
     margin:16px 0 14px;
     text-wrap:balance;
   }
@@ -144,7 +159,7 @@
     color:var(--ink-soft);
     margin:0 0 18px;
   }
-  .lede{ font-size:1.1rem; color:var(--ink-soft); max-width:52ch; margin:0 0 22px; }
+  .lede{ font-size:1.2rem; font-style:italic; font-weight:300; color:var(--ink-soft); max-width:52ch; margin:0 0 22px; }
   .stat-row{ display:flex; flex-wrap:wrap; gap:8px 24px; margin:0 0 26px; font-family:"JetBrains Mono", monospace; font-size:0.85rem; color:var(--slate); }
   .stat-row b{ font-weight:700; }
   .cta-row{ display:flex; gap:14px; flex-wrap:wrap; }
@@ -197,16 +212,15 @@
   /* sections */
   section{ padding:clamp(44px,7vw,80px) 0; border-top:1px solid var(--line); }
   .section-tag{
-    font-family:"JetBrains Mono", monospace; font-size:0.76rem; color:#fff;
-    margin:0 0 14px; display:inline-block; padding:5px 12px; border-radius:20px;
+    font-family:"JetBrains Mono", monospace; font-size:0.85rem; color:var(--violet);
+    margin:0 0 10px; display:inline-block; letter-spacing:0.02em;
   }
-  .section-tag.violet{ background:var(--violet-fill); }
-  .section-tag.green{ background:var(--green-fill); }
-  .section-tag.orange{ background:var(--orange-fill); }
+  .section-tag.violet{ color:var(--violet); }
+  .section-tag.green{ color:var(--green); }
+  .section-tag.orange{ color:var(--orange); }
   h2.section-title{
     font-family:"Bricolage Grotesque", sans-serif; font-weight:700;
-    font-size:clamp(1.7rem, 3.6vw, 2.5rem);
-    text-transform:uppercase;
+    font-size:clamp(1.9rem, 4vw, 2.8rem); line-height:1.05; letter-spacing:-0.01em;
     margin:0 0 24px; text-wrap:balance;
   }
 
@@ -267,10 +281,12 @@
   .project-card h3{ font-family:"Bricolage Grotesque", sans-serif; font-size:1.25rem; margin:0 0 8px; }
   .project-card p{ margin:0 0 16px; color:var(--ink-soft); font-size:0.98rem; }
   .tag-row{ display:flex; flex-wrap:wrap; gap:7px; margin-bottom:16px; }
-  .chip{ font-family:"JetBrains Mono", monospace; font-size:0.72rem; font-weight:500; padding:4px 9px; border-radius:20px; }
-  .chip.violet{ background:var(--violet-fill); color:#fff; }
-  .chip.green{ background:var(--green-fill); color:#fff; }
-  .chip.orange{ background:var(--orange-fill); color:#fff; }
+  /* outlined, tinted chips as in the video */
+  .chip{ font-family:"JetBrains Mono", monospace; font-size:0.72rem; font-weight:500; padding:4px 11px; border-radius:999px; white-space:nowrap; --t:var(--violet);
+         color:var(--t); border:1px solid color-mix(in srgb, var(--t) 35%, transparent); background:color-mix(in srgb, var(--t) 8%, transparent); }
+  .chip.violet{ --t:var(--violet); }
+  .chip.green{ --t:var(--green); }
+  .chip.orange{ --t:var(--orange); }
   a.chip{ text-decoration:none; display:inline-block; transition:opacity .15s ease; }
   a.chip:hover{ opacity:0.82; }
   .status-line{ display:flex; align-items:center; gap:8px; font-family:"JetBrains Mono", monospace; font-size:0.76rem; color:var(--slate); }
@@ -285,16 +301,21 @@
   /* closing cta band */
   .cta-section{ border-top:none; padding:0 0 clamp(44px,7vw,80px); }
   .cta-band{
-    background:linear-gradient(135deg, var(--violet-fill), #2a1854 75%);
-    border-radius:20px;
+    background:
+      radial-gradient(600px circle at 0% 0%, rgba(124,44,255,0.45), transparent 70%),
+      radial-gradient(500px circle at 100% 100%, rgba(5,150,105,0.22), transparent 70%),
+      #15152A;
+    border:1px solid rgba(241,241,248,0.10);
+    box-shadow:0 40px 90px -40px rgba(124,44,255,0.55);
+    border-radius:14px;
     padding:clamp(40px,7vw,72px) clamp(28px,5vw,56px);
     display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:32px;
   }
   .cta-band .cta-copy{ max-width:46ch; }
-  .cta-band .section-tag{ background:rgba(255,255,255,0.16); margin-bottom:16px; }
+  .cta-band .section-tag{ color:#9C7BFF; margin-bottom:12px; }
   .cta-band h2{
     color:#fff; font-family:"Bricolage Grotesque", sans-serif; font-weight:700;
-    font-size:clamp(1.9rem, 4vw, 2.8rem); text-transform:uppercase; margin:0 0 12px;
+    font-size:clamp(1.9rem, 4vw, 2.8rem); letter-spacing:-0.01em; line-height:1.05; margin:0 0 12px;
   }
   .cta-band p{ color:rgba(255,255,255,0.82); font-size:1.05rem; margin:0; }
   .cta-actions{ display:flex; flex-direction:column; gap:16px; align-items:flex-start; }
@@ -319,7 +340,133 @@
     font-family:"JetBrains Mono", monospace; font-size:0.76rem; color:var(--slate);
   }
 
+  /* theme toggle */
+  .nav-right{ display:flex; align-items:center; gap:10px; }
+  .theme-btn{
+    font-family:"JetBrains Mono", monospace; font-size:0.78rem; cursor:pointer;
+    background:var(--surface); color:var(--ink-soft);
+    border:1px solid var(--line); border-radius:30px; padding:8px 12px;
+  }
+  .theme-btn:hover{ border-color:var(--violet-fill); color:var(--violet-fill); }
+
+  /* impact numbers */
+  .impact-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; }
+  .impact{ background:var(--surface); padding:24px 22px; }
+  .impact .big{ font-family:"Bricolage Grotesque", sans-serif; font-weight:800; font-size:clamp(1.8rem,3.6vw,2.5rem); line-height:1; display:block; margin-bottom:10px; }
+  .impact .what{ font-size:0.95rem; color:var(--ink-soft); margin:0 0 8px; }
+  .impact .where{ font-family:"JetBrains Mono", monospace; font-size:0.72rem; color:var(--slate); }
+
+  /* flow charts, drawn like the video's journey timeline */
+  .flows{ display:flex; flex-direction:column; gap:18px; margin-top:28px; }
+  .flow{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:24px 26px 26px; }
+  .flow-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:8px 20px; flex-wrap:wrap; margin-bottom:24px; }
+  .flow-head .k{ font-family:"JetBrains Mono", monospace; font-size:0.74rem; color:var(--slate); display:block; margin-bottom:4px; }
+  .flow-head h3{ font-family:"Bricolage Grotesque", sans-serif; font-weight:700; font-size:1.2rem; margin:0; }
+  .flow-result{ text-align:right; }
+  .flow-result b{ font-family:"Bricolage Grotesque", sans-serif; font-weight:800; font-size:clamp(1.6rem,3vw,2.2rem); line-height:1; display:block; }
+  .flow-result span{ font-family:"Newsreader", serif; font-style:italic; color:var(--ink-soft); font-size:0.95rem; }
+  .flow-track{ position:relative; display:grid; grid-template-columns:repeat(var(--n), 1fr); gap:18px; }
+  .flow-track::before, .flow-track::after{ content:""; position:absolute; top:11px; left:0; height:2px; }
+  .flow-track::before{ right:0; background:var(--line); }
+  .flow-track::after{ width:100%; background:linear-gradient(90deg, var(--green), var(--violet)); transition:width 1.4s cubic-bezier(.4,0,.2,1); }
+  .flow-track.reveal{ opacity:1; transform:none; }
+  .flow-track.reveal::after{ width:0; }
+  .flow-track.reveal.in::after{ width:100%; }
+  .node{ position:relative; z-index:1; }
+  .flow-track.reveal .node{ opacity:0; transform:translateY(14px); transition:opacity .5s ease, transform .5s ease; transition-delay:calc(var(--i) * 180ms + 150ms); }
+  .flow-track.reveal.in .node{ opacity:1; transform:none; }
+  .node .dot{ width:24px; height:24px; border-radius:50%; background:var(--paper); border:2px solid var(--violet); }
+  .node:first-child .dot{ background:var(--green); border-color:var(--green); }
+  .node:last-child .dot{ background:var(--violet); }
+  .node .when{ font-family:"JetBrains Mono", monospace; font-size:0.74rem; color:var(--slate); margin-top:16px; display:block; }
+  .node b{ font-family:"Bricolage Grotesque", sans-serif; font-weight:700; font-size:1rem; line-height:1.2; display:block; margin-top:6px; }
+  .node i{ font-family:"Newsreader", serif; color:var(--ink-soft); font-size:0.92rem; display:block; margin-top:4px; }
   @media (max-width: 760px){
+    .flow-result{ text-align:left; }
+    .flow-track{ grid-template-columns:1fr; gap:20px; padding-left:40px; }
+    .flow-track::before, .flow-track::after{ top:0; left:11px; width:2px; height:auto; bottom:0; right:auto; }
+    .flow-track::after{ height:100%; bottom:auto; background:linear-gradient(180deg, var(--green), var(--violet)); transition:height 1.4s cubic-bezier(.4,0,.2,1); }
+    .flow-track.reveal::after{ width:2px; height:0; }
+    .flow-track.reveal.in::after{ width:2px; height:100%; }
+    .node .dot{ position:absolute; left:-40px; top:0; }
+    .node .when{ margin-top:2px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .flow-track.reveal::after{ width:100%; transition:none; }
+    .flow-track.reveal .node{ opacity:1; transform:none; transition:none; }
+  }
+
+  /* deep dive */
+  details.deep{ border-top:1px dashed var(--line); margin:0 0 14px; padding-top:12px; }
+  details.deep summary{ cursor:pointer; font-family:"JetBrains Mono", monospace; font-size:0.78rem; color:var(--violet-fill); list-style:none; }
+  details.deep summary::-webkit-details-marker{ display:none; }
+  details.deep summary::before{ content:"+ "; }
+  details.deep[open] summary::before{ content:"− "; }
+  details.deep h4{ font-family:"JetBrains Mono", monospace; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--slate); margin:14px 0 5px; }
+  details.deep p, details.deep li{ font-size:0.93rem; color:var(--ink-soft); }
+  details.deep p{ margin:0 0 6px; }
+  details.deep ul{ margin:0; padding-left:18px; }
+  details.deep .result{ color:var(--ink); }
+
+  /* recognition */
+  .award-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .award{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px; display:flex; flex-direction:column; gap:8px; text-decoration:none;
+    border-top:3px solid var(--card-accent, var(--violet-fill));
+  }
+  a.award:hover{ box-shadow:0 12px 26px -16px var(--card-accent, var(--violet-fill)); }
+  .award .kind{ font-family:"JetBrains Mono", monospace; font-size:0.7rem; color:var(--slate); text-transform:uppercase; letter-spacing:0.06em; }
+  .award h3{ font-family:"Bricolage Grotesque", sans-serif; font-size:1.05rem; margin:0; }
+  .award p{ margin:0; font-size:0.92rem; color:var(--ink-soft); }
+  .award .go{ margin-top:auto; font-family:"JetBrains Mono", monospace; font-size:0.74rem; color:var(--card-accent, var(--violet-fill)); }
+
+  .orch{ display:grid; grid-template-columns:minmax(0,1.1fr) 1fr; gap:clamp(20px,4vw,40px); align-items:center;
+         background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:18px; margin-bottom:16px; }
+  .orch img{ width:100%; height:auto; border-radius:4px; display:block; }
+  .orch .kind{ font-family:"JetBrains Mono", monospace; font-size:0.72rem; color:var(--green); text-transform:uppercase; letter-spacing:0.06em; }
+  .orch h3{ font-family:"Bricolage Grotesque", sans-serif; font-weight:800; font-size:clamp(1.5rem,3vw,2.1rem); margin:8px 0 10px; line-height:1.1; }
+  .orch h3 span{ font-family:"JetBrains Mono", monospace; font-size:0.8rem; font-weight:500; color:var(--green); border:1px solid color-mix(in srgb, var(--green) 40%, transparent); border-radius:999px; padding:3px 10px; vertical-align:middle; white-space:nowrap; }
+  .orch p{ margin:0; color:var(--ink-soft); }
+  @media (max-width: 760px){ .orch{ grid-template-columns:1fr; } }
+
+  /* education */
+  .edu-card{
+    display:grid; grid-template-columns:auto 1fr auto; gap:20px; align-items:center;
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px;
+  }
+  .edu-mark{ width:56px; height:56px; border-radius:50%; background:var(--green-fill); color:#fff; display:flex; align-items:center; justify-content:center; font-family:"Bricolage Grotesque", sans-serif; font-weight:700; }
+  .edu-card h3{ font-family:"Bricolage Grotesque", sans-serif; font-size:1.12rem; margin:0 0 4px; }
+  .edu-card p{ margin:0; color:var(--ink-soft); font-size:0.95rem; }
+  .edu-when{ font-family:"JetBrains Mono", monospace; font-size:0.8rem; color:var(--slate); text-align:right; }
+
+  /* contact composer */
+  .composer{ background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.22); border-radius:14px; padding:20px; display:flex; flex-direction:column; gap:12px; min-width:min(100%, 340px); }
+  .composer label{ font-family:"JetBrains Mono", monospace; font-size:0.74rem; color:rgba(255,255,255,0.8); display:flex; flex-direction:column; gap:6px; }
+  .composer select, .composer input, .composer textarea{
+    font:inherit; font-family:"Newsreader", serif; font-size:1rem;
+    background:rgba(255,255,255,0.95); color:#15141F; border:none; border-radius:6px; padding:9px 11px;
+  }
+  .composer textarea{ min-height:80px; resize:vertical; }
+  .composer .row{ display:flex; gap:10px; flex-wrap:wrap; }
+  .composer button, .composer a.send{
+    font-family:"JetBrains Mono", monospace; font-size:0.8rem; cursor:pointer;
+    padding:10px 16px; border-radius:6px; text-decoration:none; border:1px solid #fff;
+  }
+  .composer .send{ background:#fff; color:#2a1854; font-weight:500; }
+  .composer .send:disabled{ opacity:.6; cursor:wait; }
+  .composer button{ background:transparent; color:#fff; }
+  .composer .hint{ font-family:"JetBrains Mono", monospace; font-size:0.72rem; color:rgba(255,255,255,0.7); min-height:1em; margin:0; }
+  .cta-copy .cta-email{ font-size:clamp(0.95rem,1.7vw,1.15rem); word-break:break-word; }
+  .cta-links{ display:flex; flex-wrap:wrap; gap:10px 18px; margin-top:20px; }
+  .to-top{ text-decoration:none; color:var(--slate); }
+  .to-top:hover{ color:var(--violet-fill); }
+
+  @media (max-width: 760px){
+    .impact-grid{ grid-template-columns:1fr 1fr; }
+    .award-grid{ grid-template-columns:1fr; }
+    .edu-card{ grid-template-columns:auto 1fr; }
+    .edu-when{ grid-column:1 / -1; text-align:left; }
     .hero{ grid-template-columns:1fr; }
     .hero-photo{ max-width:280px; margin:0 auto; }
     .highlight-grid{ grid-template-columns:1fr; }
@@ -339,15 +486,19 @@
   <div class="wrap nav-row">
     <a class="brand" href="#top">priya<span class="dot">.</span>dev</a>
     <nav class="links">
-      <a href="#about">about</a>
+      <a href="#impact">impact</a>
       <a href="#experience">experience</a>
       <a href="#work">work</a>
       <a href="#skills">skills</a>
+      <a href="#recognition">recognition</a>
+      <a href="#education">education</a>
       <a href="video.html">video</a>
-      <a href="resume.html">résumé</a>
       <a href="cv.html">cv</a>
     </nav>
-    <a class="nav-cta" href="#contact">Say hi ↗</a>
+    <div class="nav-right">
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch colour theme">◐ theme</button>
+      <a class="nav-cta" href="#contact">Say hi ↗</a>
+    </div>
   </div>
 </header>
 
@@ -437,6 +588,127 @@
           <div><span class="k">learning</span> — <span style="color:var(--violet-fill)">TypeScript · Next.js · AI engineering</span></div>
           <div><span class="k">education</span> — <span style="color:var(--ink-soft)">B.Tech Biomedical Eng.</span></div>
           <div><span class="k">languages</span> — <span style="color:var(--ink-soft)">English · Tamil</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="impact">
+      <p class="section-tag green">// impact</p>
+      <h2 class="section-title">Results, in numbers</h2>
+      <div class="impact-grid">
+        <div class="impact">
+          <span class="big" style="color:var(--violet-fill)">10,000+</span>
+          <p class="what">active subscribers on the B2B Teams portal I ship and maintain</p>
+          <span class="where">JKZ · Interconnected</span>
+        </div>
+        <div class="impact">
+          <span class="big" style="color:var(--green-fill)">3 → 1</span>
+          <p class="what">billing sources (Google Play, App Store, Stripe) behind one entitlement model</p>
+          <span class="where">USPP · RevenueCat</span>
+        </div>
+        <div class="impact">
+          <span class="big" style="color:var(--orange-fill)">~75%</span>
+          <p class="what">lift in a client's transaction volume after the rate-tool rebuild</p>
+          <span class="where">Rate Shopper · eSales</span>
+        </div>
+        <div class="impact">
+          <span class="big" style="color:var(--violet-fill)">0</span>
+          <p class="what">changelogs written by hand since release notes were automated</p>
+          <span class="where">GitHub Actions → Confluence</span>
+        </div>
+        <div class="impact">
+          <span class="big" style="color:var(--green-fill)">6,000+</span>
+          <p class="what">student records a year, across 13 school branches</p>
+          <span class="where">SchoolSoftERP · eSales</span>
+        </div>
+        <div class="impact">
+          <span class="big" style="color:var(--orange-fill)">3</span>
+          <p class="what">live framework migrations shipped with the API contract kept intact</p>
+          <span class="where">CodeIgniter → Laravel · Laravel 6 → 8</span>
+        </div>
+        <div class="impact">
+          <span class="big" style="color:var(--violet-fill)">2</span>
+          <p class="what">platforms architected from scratch: a dental EMR and a manufacturing ERP</p>
+          <span class="where">Clinoa · Fishball · MRN</span>
+        </div>
+        <div class="impact">
+          <span class="big" style="color:var(--green-fill)">4</span>
+          <p class="what">feature systems taken from proof of concept to production release</p>
+          <span class="where">courseware · meetings · articles · practices</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="flows">
+      <p class="section-tag violet">// how the numbers happened</p>
+      <h2 class="section-title">Behind the numbers</h2>
+
+      <div class="flows">
+        <div class="flow">
+          <div class="flow-head">
+            <div><span class="k">journey</span><h3>From graduate engineer to full-stack owner</h3></div>
+            <div class="flow-result"><b style="color:var(--violet)">~7 yrs</b><span>in production engineering</span></div>
+          </div>
+          <div class="flow-track" style="--n:5">
+            <div class="node" style="--i:0"><div class="dot"></div><span class="when">2018 – 2020</span><b>Software Engineer</b><i>eSales Software Solutions</i></div>
+            <div class="node" style="--i:1"><div class="dot"></div><span class="when">2020 – 2022</span><b>Career break</b><i>maternity · tutoring · process work</i></div>
+            <div class="node" style="--i:2"><div class="dot"></div><span class="when">2022 – 2024</span><b>Web Developer</b><i>MRN Technologies</i></div>
+            <div class="node" style="--i:3"><div class="dot"></div><span class="when">2024 – 2025</span><b>PHP Developer</b><i>Crontus · remote, Australia</i></div>
+            <div class="node" style="--i:4"><div class="dot"></div><span class="when">2025 – now</span><b>Full Stack Developer</b><i>Interconnected · remote, Australia</i></div>
+          </div>
+        </div>
+
+        <div class="flow">
+          <div class="flow-head">
+            <div><span class="k">USPP · subscriptions</span><h3>One entitlement model for every store</h3></div>
+            <div class="flow-result"><b style="color:var(--green)">3 → 1</b><span>billing sources unified</span></div>
+          </div>
+          <div class="flow-track" style="--n:4">
+            <div class="node" style="--i:0"><div class="dot"></div><span class="when">purchase</span><b>Google Play · App Store · Stripe</b><i>three separate billing sources</i></div>
+            <div class="node" style="--i:1"><div class="dot"></div><span class="when">reconcile</span><b>RevenueCat</b><i>one view of every subscription</i></div>
+            <div class="node" style="--i:2"><div class="dot"></div><span class="when">own</span><b>USPP service</b><i>access and state sync, deployed on its own</i></div>
+            <div class="node" style="--i:3"><div class="dot"></div><span class="when">unlock</span><b>Practice Self-Compassion + JKZ</b><i>buy anywhere, access everywhere</i></div>
+          </div>
+        </div>
+
+        <div class="flow">
+          <div class="flow-head">
+            <div><span class="k">release automation</span><h3>Every deploy writes its own changelog</h3></div>
+            <div class="flow-result"><b style="color:var(--violet)">0</b><span>changelogs written by hand</span></div>
+          </div>
+          <div class="flow-track" style="--n:5">
+            <div class="node" style="--i:0"><div class="dot"></div><span class="when">trigger</span><b>Merge to main</b><i>production context only</i></div>
+            <div class="node" style="--i:1"><div class="dot"></div><span class="when">collect</span><b>GitHub Action</b><i>commits since the last release</i></div>
+            <div class="node" style="--i:2"><div class="dot"></div><span class="when">publish</span><b>Confluence page</b><i>grouped notes over REST</i></div>
+            <div class="node" style="--i:3"><div class="dot"></div><span class="when">notify</span><b>Cloudflare Worker</b><i>retries, alerts on failure</i></div>
+            <div class="node" style="--i:4"><div class="dot"></div><span class="when">ship</span><b>Railway deploy</b><i>never blocked by the changelog</i></div>
+          </div>
+        </div>
+
+        <div class="flow">
+          <div class="flow-head">
+            <div><span class="k">Rate Shopper</span><h3>From a local freight tool to global rates</h3></div>
+            <div class="flow-result"><b style="color:var(--orange)">~75%</b><span>lift in transaction volume</span></div>
+          </div>
+          <div class="flow-track" style="--n:4">
+            <div class="node" style="--i:0"><div class="dot"></div><span class="when">before</span><b>Local freight-rate tool</b><i>one market, limited options</i></div>
+            <div class="node" style="--i:1"><div class="dot"></div><span class="when">integrate</span><b>4 carrier APIs</b><i>FedEx, DHL, USPS and others</i></div>
+            <div class="node" style="--i:2"><div class="dot"></div><span class="when">normalise</span><b>One rate model</b><i>different responses, one shape</i></div>
+            <div class="node" style="--i:3"><div class="dot"></div><span class="when">after</span><b>Live international options</b><i>more shipments booked</i></div>
+          </div>
+        </div>
+
+        <div class="flow">
+          <div class="flow-head">
+            <div><span class="k">MyOffice · migration</span><h3>CodeIgniter to Laravel without breaking anyone</h3></div>
+            <div class="flow-result"><b style="color:var(--green)">0</b><span>breaking changes, no mobile release</span></div>
+          </div>
+          <div class="flow-track" style="--n:4">
+            <div class="node" style="--i:0"><div class="dot"></div><span class="when">map</span><b>Package boundaries</b><i>shared code vs copied code</i></div>
+            <div class="node" style="--i:1"><div class="dot"></div><span class="when">rebuild</span><b>Shared logic in Laravel</b><i>same behaviour for every dependant</i></div>
+            <div class="node" style="--i:2"><div class="dot"></div><span class="when">protect</span><b>REST contract held</b><i>Flutter app left untouched</i></div>
+            <div class="node" style="--i:3"><div class="dot"></div><span class="when">ship</span><b>Production</b><i>cleaner and ready for tests</i></div>
+          </div>
         </div>
       </div>
     </section>
@@ -540,6 +812,47 @@
             <span class="chip orange">Cloudflare Workers</span>
             <span class="chip violet">Railway</span>
           </div>
+          <details class="deep">
+            <summary>deep dive</summary>
+            <h4>Problem</h4>
+            <p>Release notes were written by hand or skipped, so support and non-technical stakeholders had no reliable record of what shipped.</p>
+            <h4>What I built</h4>
+            <ul>
+              <li>Merge to main triggers the action, which collects commits since the last successful production release tag.</li>
+              <li>Commits are grouped by type and posted to a living Confluence "Releases" page over REST.</li>
+              <li>A Cloudflare Worker notifies the team, then the Railway deploy proceeds.</li>
+            </ul>
+            <h4>Hard part</h4>
+            <p>Keeping it off the critical path: it runs only in production, retries external calls, and fails loudly without ever blocking a deploy.</p>
+            <h4>Result</h4>
+            <p class="result">Manual release-note writing went to zero, and the team gained a searchable release history.</p>
+          </details>
+          <div class="status-line"><span class="status-dot" style="background:var(--green-fill)"></span>in production</div>
+        </article>
+
+        <article class="project-card" style="--card-accent:var(--orange-fill)">
+          <div class="card-cover"><span aria-hidden="true">⟲</span></div>
+          <div class="file-row"><span class="lang-dot" style="background:var(--orange-fill)"></span>uspp/entitlements</div>
+          <h3>USPP — Shared Subscription &amp; Access Service</h3>
+          <p>An internal API service that owns subscriptions, user access and web/mobile state sync for two products
+          (Practice Self-Compassion and JKZ). It is deployed independently and called over HTTP, so entitlements live in one place.</p>
+          <div class="tag-row">
+            <span class="chip violet">Laravel</span>
+            <span class="chip green">RevenueCat</span>
+            <span class="chip orange">Stripe · Play · App Store</span>
+          </div>
+          <details class="deep">
+            <summary>deep dive</summary>
+            <h4>Problem</h4>
+            <p>Two products each needed subscriptions and user state across web and mobile. Duplicating that logic per project would let them drift apart.</p>
+            <h4>What I built</h4>
+            <ul>
+              <li>One service layer for identity, entitlements and cross-platform sync, released separately from both products.</li>
+              <li>RevenueCat reconciliation across Google Play, the Apple App Store and Stripe behind a single entitlement model.</li>
+            </ul>
+            <h4>Result</h4>
+            <p class="result">A purchase on any platform unlocks access on all of them, and both products read the same truth.</p>
+          </details>
           <div class="status-line"><span class="status-dot" style="background:var(--green-fill)"></span>in production</div>
         </article>
 
@@ -568,6 +881,19 @@
             <span class="chip violet">REST API</span>
             <span class="chip green">Flutter</span>
           </div>
+          <details class="deep">
+            <summary>deep dive</summary>
+            <h4>Scope</h4>
+            <p>The clinic's admin site, public marketing site, and the REST APIs behind separate patient and doctor apps. My first Laravel architecture.</p>
+            <h4>What I owned</h4>
+            <ul>
+              <li>The clinical data model: patients, appointments, treatment records and how they relate over time.</li>
+              <li>One permission model enforced the same way in the admin panel and both mobile apps.</li>
+              <li>API design done alongside the Flutter work, not handed over afterwards.</li>
+            </ul>
+            <h4>Result</h4>
+            <p class="result">A live EMR running the practice's daily scheduling and records, with one access model across three clients.</p>
+          </details>
           <div class="status-line"><span class="status-dot" style="background:var(--green-fill)"></span>live</div>
         </article>
 
@@ -596,6 +922,19 @@
             <span class="chip green">CodeIgniter → Laravel</span>
             <span class="chip orange">Nested Architecture</span>
           </div>
+          <details class="deep">
+            <summary>deep dive</summary>
+            <h4>Problem</h4>
+            <p>Business logic was shared across several internal projects. A straight port would have quietly broken the projects that depended on it.</p>
+            <h4>Approach</h4>
+            <ul>
+              <li>Mapped package boundaries first, to separate truly shared code from copied code.</li>
+              <li>Re-implemented shared logic in Laravel, keeping behaviour identical for every dependant.</li>
+              <li>Held the REST contract fixed, so the Flutter app needed no release.</li>
+            </ul>
+            <h4>Result</h4>
+            <p class="result">Shipped to production with zero breaking changes for dependants, and better structure and test readiness.</p>
+          </details>
           <div class="status-line"><span class="status-dot" style="background:var(--slate)"></span>shipped</div>
         </article>
 
@@ -626,6 +965,15 @@
             <span class="chip green">AI agents</span>
             <span class="chip orange">Jira API</span>
           </div>
+          <details class="deep">
+            <summary>deep dive</summary>
+            <h4>What it does</h4>
+            <p>Classifies incoming tickets and acts on them through tool calls with structured output, cutting manual triage.</p>
+            <h4>Design choice</h4>
+            <p>The support-agent prototype is built on clean OOP and explicit core logic, rather than relying on prompts alone.</p>
+            <h4>Direction</h4>
+            <p class="result">Building reliable automation around AI, not just using AI coding tools.</p>
+          </details>
           <div class="status-line"><span class="status-dot" style="background:var(--orange-fill)"></span>prototype</div>
         </article>
 
@@ -738,16 +1086,70 @@
         </div>
       </div>
 
-      <div class="skill-group">
-        <span class="k">certifications</span>
-        <div class="skill-chips">
-          <a class="chip violet" href="https://www.hackerrank.com/certificates/db8485a931e5" target="_blank" rel="noopener">HackerRank — Software Engineer (Role) ↗</a>
-          <a class="chip green" href="https://www.hackerrank.com/certificates/726606d007d0" target="_blank" rel="noopener">HackerRank — SQL (Intermediate) ↗</a>
-          <a class="chip green" href="https://www.hackerrank.com/certificates/8ffbdbacf3cb" target="_blank" rel="noopener">HackerRank — SQL (Basic) ↗</a>
-          <a class="chip green" href="https://www.hackerrank.com/certificates/bf101a3593e7" target="_blank" rel="noopener">HackerRank — JavaScript (Basic) ↗</a>
-          <a class="chip green" href="https://www.hackerrank.com/certificates/d471ba444775" target="_blank" rel="noopener">HackerRank — Problem Solving (Basic) ↗</a>
-          <a class="chip orange" href="https://media.geeksforgeeks.org/auth-certificates/1795977000/4eaa538bbd850835bddebc554d96c25d.png" target="_blank" rel="noopener">GeeksforGeeks × OpenAI — Build with Codex ↗</a>
+    </section>
+
+    <section id="recognition">
+      <p class="section-tag orange">// recognition</p>
+      <h2 class="section-title">Awards &amp; certifications</h2>
+      <div class="orch">
+        <img src="assets/certs/hackerrank-orchestrate-dec-2026.jpg" width="720" height="490" loading="lazy"
+             alt="HackerRank Orchestrate certificate of achievement, December 2026, final rank 604 of 4,459">
+        <div>
+          <span class="kind">competition · HackerRank Orchestrate · Dec 2026</span>
+          <h3>Rank #604 of 4,459 <span>top 14%</span></h3>
+          <p>Built and deployed an AI agent in HackerRank's December 2026 Orchestrate challenge, finishing #604 out of 4,459 entrants. Verified by HackerRank.</p>
         </div>
+      </div>
+      <div class="award-grid">
+        <div class="award" style="--card-accent:var(--orange-fill)">
+          <span class="kind">award · eSales Software Solutions</span>
+          <h3>Employee of the Month</h3>
+          <p>For owning SchoolSoftERP's marks module and launching the platform's first Firebase push notifications.</p>
+        </div>
+        <a class="award" style="--card-accent:var(--violet-fill)" href="https://www.hackerrank.com/certificates/db8485a931e5" target="_blank" rel="noopener">
+          <span class="kind">role certificate · HackerRank</span>
+          <h3>Software Engineer</h3>
+          <p>Role-level certification covering problem solving, SQL and REST APIs.</p>
+          <span class="go">verify certificate ↗</span>
+        </a>
+        <a class="award" style="--card-accent:var(--green-fill)" href="https://media.geeksforgeeks.org/auth-certificates/1795977000/4eaa538bbd850835bddebc554d96c25d.png" target="_blank" rel="noopener">
+          <span class="kind">completion · GeeksforGeeks × OpenAI</span>
+          <h3>Build with Codex</h3>
+          <p>Shipped a project using OpenAI Codex as part of the programme.</p>
+          <span class="go">view certificate ↗</span>
+        </a>
+        <a class="award" style="--card-accent:var(--green-fill)" href="https://www.hackerrank.com/certificates/726606d007d0" target="_blank" rel="noopener">
+          <span class="kind">skill certificate · HackerRank</span>
+          <h3>SQL (Intermediate)</h3>
+          <p>Queries, joins and aggregation at intermediate level. Also certified in SQL (Basic).</p>
+          <span class="go">verify certificate ↗</span>
+        </a>
+        <a class="award" style="--card-accent:var(--violet-fill)" href="https://www.hackerrank.com/certificates/bf101a3593e7" target="_blank" rel="noopener">
+          <span class="kind">skill certificate · HackerRank</span>
+          <h3>JavaScript (Basic)</h3>
+          <p>Core JavaScript language skills.</p>
+          <span class="go">verify certificate ↗</span>
+        </a>
+        <a class="award" style="--card-accent:var(--orange-fill)" href="https://www.hackerrank.com/certificates/d471ba444775" target="_blank" rel="noopener">
+          <span class="kind">skill certificate · HackerRank</span>
+          <h3>Problem Solving (Basic)</h3>
+          <p>Data structures and algorithms fundamentals.</p>
+          <span class="go">verify certificate ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="education">
+      <p class="section-tag green">// education</p>
+      <h2 class="section-title">Education</h2>
+      <div class="edu-card">
+        <div class="edu-mark" aria-hidden="true">B.T</div>
+        <div>
+          <h3>B.Tech, Biomedical Engineering</h3>
+          <p>Rajiv Gandhi College of Engineering &amp; Technology, Puducherry</p>
+          <p class="mono" style="font-size:.8rem;color:var(--slate);margin-top:6px;">languages — English (professional) · Tamil (native)</p>
+        </div>
+        <div class="edu-when">2014 — 2018</div>
       </div>
     </section>
   </div>
@@ -759,17 +1161,42 @@
           <span class="section-tag">// contact</span>
           <h2>Let's build something</h2>
           <p>Always happy to talk backend architecture, API design, or a legacy codebase that needs a careful rebuild.</p>
+          <p style="margin-top:14px;"><a class="cta-email" href="mailto:priyadharshiniarumugam52@gmail.com">priyadharshiniarumugam52@gmail.com</a></p>
+          <div class="cta-links">
+            <a class="cta-link" href="https://github.com/Priya-MRN" target="_blank" rel="noopener">GitHub ↗</a>
+            <a class="cta-link" href="https://www.linkedin.com/in/priyadharshini-arumugam-a43973229" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a class="cta-link" href="https://www.hackerrank.com/profile/priyadharshin782" target="_blank" rel="noopener">HackerRank ↗</a>
+            <a class="cta-link" href="https://olibr.com/resume/priyadharshini-arumugam-e201f2" target="_blank" rel="noopener">Olibr ↗</a>
+            <a class="cta-link" href="Priyadharshini_Arumugam_CV.pdf" download>CV (PDF) ↓</a>
+            <a class="cta-link" href="Priyadharshini_Arumugam_Resume.pdf" download>Résumé (PDF) ↓</a>
+          </div>
         </div>
-        <div class="cta-actions">
-          <a class="cta-email" href="mailto:priyadharshiniarumugam52@gmail.com">priyadharshiniarumugam52@gmail.com</a>
-          <a class="cta-link" href="https://github.com/Priya-MRN" target="_blank" rel="noopener">GitHub ↗</a>
-          <a class="cta-link" href="https://www.linkedin.com/in/priyadharshini-arumugam-a43973229" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a class="cta-link" href="https://www.hackerrank.com/profile/priyadharshin782" target="_blank" rel="noopener">HackerRank ↗</a>
-          <a class="cta-link" href="https://olibr.com/resume/priyadharshini-arumugam-e201f2" target="_blank" rel="noopener">Olibr profile ↗</a>
-          <a class="cta-link" href="cv.html">Detailed CV ↗</a>
-          <a class="cta-link" href="Priyadharshini_Arumugam_CV.pdf" download>Download CV (PDF) ↓</a>
-          <a class="cta-link" href="Priyadharshini_Arumugam_Resume.pdf" download>Download résumé (PDF) ↓</a>
-        </div>
+        <form class="composer" id="composer" novalidate>
+          <label>I'm reaching out about
+            <select id="cReason" name="reason">
+              <option value="A full-time remote role">A full-time remote role</option>
+              <option value="A contract or freelance project">A contract or freelance project</option>
+              <option value="Migrating a legacy codebase">Migrating a legacy codebase</option>
+              <option value="Just saying hello">Just saying hello</option>
+            </select>
+          </label>
+          <label>Your name
+            <input id="cName" name="name" type="text" autocomplete="name" placeholder="Your name" required>
+          </label>
+          <label>Your email (so I can reply)
+            <input id="cEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          </label>
+          <label>Message
+            <textarea id="cNote" name="message" placeholder="A line or two about what you have in mind" required></textarea>
+          </label>
+          <!-- spam trap: real visitors never see or fill this -->
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+          <div class="row">
+            <button type="submit" class="send" id="cSend">Send message →</button>
+            <button type="button" id="cCopy">Copy my email</button>
+          </div>
+          <p class="hint" id="cHint" aria-live="polite"></p>
+        </form>
       </div>
     </div>
   </section>
@@ -788,6 +1215,9 @@
       <a href="#experience">Experience</a>
       <a href="#work">Work</a>
       <a href="#skills">Skills</a>
+      <a href="#impact">Impact</a>
+      <a href="#recognition">Recognition</a>
+      <a href="#education">Education</a>
       <a href="resume.html">Résumé (1 page)</a>
       <a href="cv.html">Detailed CV</a>
       <a href="Priyadharshini_Arumugam_Resume.pdf" download>Résumé PDF ↓</a>
@@ -805,12 +1235,99 @@
   </div>
   <div class="wrap footer-bottom">
     <span>© <span id="year">2026</span> Priyadharshini Arumugam. Built with care.</span>
-    <span>Puducherry, India</span>
+    <a class="to-top" href="#top">back to top ↑</a>
   </div>
 </footer>
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  // theme toggle: remembers the choice, otherwise follows the system setting
+  (function(){
+    var root = document.documentElement, btn = document.getElementById('themeBtn');
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch(e){}
+    if (saved) root.setAttribute('data-theme', saved);
+    // dark (the video theme) is the default; light is opt-in
+    function isDark(){ return root.getAttribute('data-theme') !== 'light'; }
+    function label(){ btn.textContent = isDark() ? '☀ light' : '☾ dark'; }
+    label();
+    btn.addEventListener('click', function(){
+      var next = isDark() ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch(e){}
+      label();
+    });
+  })();
+
+  // slow-drifting backdrop light and fade-up reveals, as in the video
+  (function(){
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var s = document.body.style, t0 = performance.now();
+    (function drift(now){
+      var a = (now - t0) / 10000;
+      s.setProperty('--gx1', (22 + Math.sin(a) * 6) + '%');
+      s.setProperty('--gy1', (28 + Math.cos(a * 0.8) * 5) + '%');
+      s.setProperty('--gx2', (78 + Math.cos(a * 0.7) * 6) + '%');
+      s.setProperty('--gy2', (74 + Math.sin(a * 0.9) * 5) + '%');
+      requestAnimationFrame(drift);
+    })(t0);
+    if (!('IntersectionObserver' in window)) return;
+    var items = document.querySelectorAll('.section-tag, .section-title, .highlight, .impact, .exp-row, .project-card, .skill-group, .award, .orch, .edu-card, .cta-band, .flow-track');
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function(el){ el.classList.add('reveal'); io.observe(el); });
+  })();
+
+  // contact form: delivers to my inbox through Web3Forms (https://web3forms.com).
+  // Paste the access key from web3forms.com here. It is safe to publish: it can only
+  // send mail to the inbox it was created for. Until it is set, the form opens the
+  // visitor's email app instead.
+  var WEB3FORMS_ACCESS_KEY = '';
+  (function(){
+    var email = 'priyadharshiniarumugam52@gmail.com';
+    var form = document.getElementById('composer'), send = document.getElementById('cSend'),
+        copy = document.getElementById('cCopy'), hint = document.getElementById('cHint');
+    function val(id){ return document.getElementById(id).value.trim(); }
+
+    form.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      if (!val('cName') || !val('cNote') || !/^\S+@\S+\.\S+$/.test(val('cEmail'))) {
+        hint.textContent = 'Please add your name, a valid email and a message.';
+        return;
+      }
+      var subject = 'Portfolio: ' + val('cReason') + ' — from ' + val('cName');
+
+      if (!WEB3FORMS_ACCESS_KEY) {
+        var body = 'Hi Priya,\n\n' + val('cNote') + '\n\nThanks,\n' + val('cName') + '\n' + val('cEmail');
+        window.location.href = 'mailto:' + email + '?subject=' + encodeURIComponent(subject) +
+                               '&body=' + encodeURIComponent(body);
+        return;
+      }
+
+      var data = new FormData(form);
+      data.append('access_key', WEB3FORMS_ACCESS_KEY);
+      data.append('subject', subject);
+      data.append('from_name', 'Portfolio contact form');
+      send.disabled = true; send.textContent = 'Sending…'; hint.textContent = '';
+      fetch('https://api.web3forms.com/submit', { method:'POST', headers:{ 'Accept':'application/json' }, body:data })
+        .then(function(r){ return r.json(); })
+        .then(function(res){
+          if (res.success) { form.reset(); hint.textContent = 'Thanks! Your message is on its way. I\'ll reply soon.'; }
+          else { hint.textContent = 'That didn\'t send. Please email me directly at ' + email + '.'; }
+        })
+        .catch(function(){ hint.textContent = 'That didn\'t send. Please email me directly at ' + email + '.'; })
+        .finally(function(){ send.disabled = false; send.textContent = 'Send message →'; });
+    });
+
+    copy.addEventListener('click', function(){
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(email).then(function(){ hint.textContent = 'Email copied.'; },
+                                                  function(){ hint.textContent = email; });
+      } else { hint.textContent = email; }
+    });
+  })();
 </script>
 </body>
 </html>

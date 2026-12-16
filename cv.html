@@ -3,584 +3,223 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Priyadharshini Arumugam — detailed CV: full experience, project deep-dives, skills, and education.">
 <title>Priyadharshini Arumugam — Curriculum Vitae</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --paper:#F5F6FB;
-    --surface:#FFFFFF;
-    --ink:#15141F;
-    --ink-soft:#3A3950;
-    --slate:#6B7086;
-    --line:#DEDFEF;
-    --violet:#7C2CFF;
-    --green:#059669;
-    --orange:#8C6B12;
-  }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --paper:#131320;
-      --surface:#1B1B2E;
-      --ink:#F1F1F8;
-      --ink-soft:#C7C7DA;
-      --slate:#8B90A8;
-      --line:#2C2C42;
-      --violet:#9C7BFF;
-      --green:#3FD69A;
-      --orange:#D9A94E;
-    }
-  }
-  :root[data-theme="dark"]{
-    --paper:#131320;
-    --surface:#1B1B2E;
-    --ink:#F1F1F8;
-    --ink-soft:#C7C7DA;
-    --slate:#8B90A8;
-    --line:#2C2C42;
-    --violet:#9C7BFF;
-    --green:#3FD69A;
-    --orange:#FF9152;
-  }
-
-  *{ box-sizing:border-box; }
-  html{ -webkit-text-size-adjust:100%; }
-  body{
-    margin:0; background:var(--paper); color:var(--ink);
-    font-family:"Newsreader", Georgia, "Times New Roman", serif;
-    font-optical-sizing:auto; line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
-  ::selection{ background:var(--violet); color:#fff; }
-  a{ color:inherit; }
-  a:focus-visible{ outline:2px solid var(--violet); outline-offset:2px; }
-  .mono{ font-family:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
-
-  .page{ max-width:740px; margin:0 auto; padding:clamp(28px,7vw,64px) clamp(20px,5vw,28px) 56px; }
-
-  /* header */
-  .doc-eyebrow{
-    font-family:"JetBrains Mono", monospace; font-size:0.78rem; color:var(--violet);
-    margin:0 0 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
-  }
-  .doc-eyebrow .path::before{ content:"~/resume $ cat "; color:var(--slate); }
-  .doc-eyebrow a{ text-decoration:none; color:var(--slate); border-bottom:1px dotted var(--slate); }
-  .doc-eyebrow a:hover{ color:var(--violet); border-color:var(--violet); }
-
-  header.id{ border-bottom:2px solid var(--ink); padding-bottom:20px; margin-bottom:28px; }
-  h1{
-    font-family:"Bricolage Grotesque", sans-serif; font-weight:800; font-size:clamp(1.9rem, 5vw, 2.5rem);
-    margin:0 0 6px; letter-spacing:-0.01em; text-wrap:balance;
-  }
-  .role{ font-family:"JetBrains Mono", monospace; font-size:0.92rem; color:var(--violet); margin:0 0 14px; }
-  .contact-row{
-    font-family:"JetBrains Mono", monospace; font-size:0.8rem; color:var(--ink-soft);
-    display:flex; flex-wrap:wrap; gap:5px 10px; align-items:center;
-  }
-  .contact-row a{ text-decoration:none; color:var(--ink-soft); border-bottom:1px solid transparent; }
-  .contact-row a:hover{ color:var(--violet); border-color:var(--violet); }
-  .contact-row .sep{ color:var(--line); }
-
-  section{ margin-bottom:34px; }
-  section:last-child{ margin-bottom:0; }
-  h2{
-    font-family:"JetBrains Mono", monospace; font-size:0.76rem; font-weight:700;
-    text-transform:uppercase; letter-spacing:0.1em; color:var(--slate);
-    margin:0 0 16px; padding-bottom:8px; border-bottom:1px solid var(--line);
-  }
-  h2 span{ color:var(--violet); }
-  p{ margin:0 0 10px; color:var(--ink-soft); }
-  .lede{ font-size:1.08rem; max-width:64ch; }
-
-  .strengths{ display:grid; grid-template-columns:repeat(2,1fr); gap:18px 24px; }
-  .strengths .item b{
-    display:block; font-family:"Bricolage Grotesque", sans-serif; font-weight:700; font-size:0.98rem;
-    color:var(--ink); margin-bottom:5px;
-  }
-  .strengths .item p{ font-size:0.9rem; margin:0; }
-
-  .exp-item{ padding:0 0 20px; border-bottom:1px solid var(--line); margin-bottom:20px; }
-  .exp-item:last-child{ border-bottom:none; margin-bottom:0; padding-bottom:0; }
-  .exp-head{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; margin-bottom:5px; flex-wrap:wrap; }
-  .exp-title{ font-family:"Bricolage Grotesque", sans-serif; font-weight:700; font-size:1.08rem; color:var(--ink); }
-  .exp-co{ font-style:italic; color:var(--slate); font-weight:400; font-size:0.92em; }
-  .exp-when{ font-family:"JetBrains Mono", monospace; font-size:0.78rem; color:var(--slate); white-space:nowrap; }
-  .exp-item p{ margin:0; font-size:0.98rem; max-width:66ch; }
-
-  .proj-item{ padding:0 0 18px; }
-  .proj-item:last-child{ padding-bottom:0; }
-  .proj-head{ display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:3px; }
-  .proj-title{ font-family:"Bricolage Grotesque", sans-serif; font-weight:700; font-size:1.02rem; color:var(--ink); }
-  .proj-status{ font-family:"JetBrains Mono", monospace; font-size:0.72rem; color:var(--green); }
-  .proj-item p{ margin:0 0 5px; font-size:0.95rem; max-width:66ch; }
-  .stack{ font-family:"JetBrains Mono", monospace; font-size:0.78rem; color:var(--slate); }
-  .stack b{ color:var(--ink-soft); font-weight:500; }
-
-  .skills-grid{ display:grid; grid-template-columns:140px 1fr; gap:11px 18px; }
-  .skills-grid .k{
-    font-family:"JetBrains Mono", monospace; font-size:0.78rem; color:var(--slate);
-    text-transform:uppercase; letter-spacing:0.04em; padding-top:2px;
-  }
-  .skills-grid .v{ font-size:0.98rem; color:var(--ink-soft); }
-
-  footer{
-    margin-top:40px; padding-top:16px; border-top:1px solid var(--line);
-    font-family:"JetBrains Mono", monospace; font-size:0.76rem; color:var(--slate);
-    display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
-  }
-
-  @media (max-width: 620px){
-    .strengths{ grid-template-columns:1fr; gap:16px; }
-    .skills-grid{ grid-template-columns:1fr; gap:3px 0; }
-    .skills-grid .k{ margin-top:8px; }
-    .exp-when{ order:-1; flex-basis:100%; }
-  }
-
-  @media print{
-    body{ background:#fff; }
-    .doc-eyebrow a{ display:none; }
-  }
-
-  /* download button */
-  .dl-btn{
-    font-family:"JetBrains Mono", monospace; font-size:0.73rem;
-    background:var(--violet); color:#fff !important;
-    padding:6px 13px; border-radius:20px; text-decoration:none !important;
-    border:none !important; display:inline-block; white-space:nowrap;
-  }
-  .dl-btn:hover{ background:color-mix(in srgb, var(--violet) 82%, black); color:#fff !important; }
-  .dl-btn.ghost{
-    background:transparent; color:var(--violet) !important;
-    border:1px solid var(--violet) !important;
-  }
-  .dl-btn.ghost:hover{ background:var(--violet); color:#fff !important; }
-  .doc-eyebrow .actions{ display:flex; gap:9px; align-items:center; flex-wrap:wrap; }
-  @media print{ .dl-btn, .doc-eyebrow .actions{ display:none !important; } }
-</style>
-<style>
-  .page{ max-width:820px; }
-  .doc-eyebrow .path::before{ content:"~/cv $ cat "; }
-  .cv-sub{ font-size:0.95rem; color:var(--slate); margin:0 0 14px; font-style:italic; }
-  .exp-item .exp-sub{ font-family:"JetBrains Mono", monospace; font-size:0.76rem; color:var(--slate); margin:0 0 10px; }
-  ul.bullets{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px; }
-  ul.bullets li{ position:relative; padding-left:17px; font-size:0.97rem; color:var(--ink-soft); max-width:72ch; }
-  ul.bullets li::before{
-    content:"›"; position:absolute; left:0; top:0; color:var(--violet);
-    font-family:"JetBrains Mono", monospace; font-weight:700;
-  }
-  ul.bullets b{ color:var(--ink); }
-  .deep{
-    background:var(--surface); border:1px solid var(--line);
-    border-left:3px solid var(--violet); border-radius:4px;
-    padding:20px 22px; margin-bottom:22px;
-  }
-  .deep:last-child{ margin-bottom:0; }
-  .deep h3{
-    font-family:"Bricolage Grotesque", sans-serif; font-weight:700; font-size:1.1rem;
-    margin:0 0 4px; color:var(--ink);
-  }
-  .deep .meta{ font-family:"JetBrains Mono", monospace; font-size:0.74rem; color:var(--slate); margin:0 0 14px; }
-  .deep h4{
-    font-family:"JetBrains Mono", monospace; font-size:0.72rem; font-weight:700;
-    text-transform:uppercase; letter-spacing:0.08em; color:var(--violet);
-    margin:16px 0 7px;
-  }
-  .deep h4:first-of-type{ margin-top:0; }
-  .deep p{ font-size:0.95rem; margin:0 0 8px; max-width:72ch; }
-  .flow{
-    font-family:"JetBrains Mono", monospace; font-size:0.78rem; color:var(--ink-soft);
-    background:var(--paper); border:1px solid var(--line); border-radius:3px;
-    padding:12px 14px; margin:0 0 10px; line-height:1.9; word-break:break-word;
-  }
-  .flow b{ color:var(--violet); font-weight:500; }
-  ol.steps{ margin:0 0 8px; padding-left:20px; }
-  ol.steps li{ font-size:0.94rem; color:var(--ink-soft); margin-bottom:5px; max-width:72ch; }
-  .outcome{
-    border-top:1px dashed var(--line); margin-top:14px; padding-top:12px;
-    font-size:0.95rem; color:var(--ink-soft);
-  }
-  .outcome b{ color:var(--green); }
-  @media print{
-    .deep{ break-inside:avoid; }
-  }
-
-  /* ---- print / PDF layout ---- */
-  @page{ size:A4; margin:11mm 12mm; }
-  @media print{
-    html{ font-size:14px; }
-    body{
-      background:#fff !important; background-image:none !important;
-      color:#15141F; line-height:1.42;
-    }
-    :root{
-      --paper:#fff; --surface:#fff; --ink:#15141F; --ink-soft:#2E2D40;
-      --slate:#5A5F72; --line:#C9CAD9; --violet:#5B21C0; --green:#047857;
-    }
-    .page{ max-width:none !important; margin:0; padding:0 !important; }
-    .doc-eyebrow{ display:none !important; }
-    header.id{ padding-bottom:11px; margin-bottom:15px; border-bottom-width:1.5px; }
-    h1{ font-size:1.65rem; margin-bottom:3px; }
-    .role{ font-size:0.82rem; margin-bottom:8px; }
-    .contact-row{ font-size:0.68rem; gap:3px 7px; }
-    section{ margin-bottom:15px; }
-    h2{ font-size:0.68rem; margin-bottom:8px; padding-bottom:4px; }
-    p{ margin-bottom:6px; }
-    .lede{ font-size:0.9rem; max-width:none; }
-    .strengths{ gap:8px 20px; }
-    .strengths .item b{ font-size:0.85rem; margin-bottom:2px; }
-    .strengths .item p{ font-size:0.78rem; }
-    .exp-item{ padding-bottom:10px; margin-bottom:10px; break-inside:avoid; }
-    .exp-head{ margin-bottom:3px; gap:10px; }
-    .exp-title{ font-size:0.92rem; }
-    .exp-when{ font-size:0.7rem; }
-    .exp-item p{ font-size:0.83rem; max-width:none; }
-    .exp-sub{ font-size:0.68rem !important; margin-bottom:5px !important; }
-    .proj-item{ padding-bottom:9px; break-inside:avoid; }
-    .proj-head{ margin-bottom:2px; }
-    .proj-title{ font-size:0.88rem; }
-    .proj-status{ font-size:0.66rem; }
-    .proj-item p{ font-size:0.83rem; margin-bottom:3px; max-width:none; }
-    .stack{ font-size:0.7rem; }
-    .skills-grid{ grid-template-columns:128px 1fr; gap:6px 14px; }
-    .skills-grid .k{ font-size:0.68rem; }
-    .skills-grid .v{ font-size:0.83rem; }
-    ul.bullets{ gap:4px; }
-    ul.bullets li{ font-size:0.83rem; padding-left:13px; max-width:none; }
-    ol.steps li{ font-size:0.82rem; margin-bottom:2px; max-width:none; }
-    .deep{ padding:13px 15px; margin-bottom:12px; break-inside:avoid; }
-    .deep h3{ font-size:0.95rem; }
-    .deep .meta{ font-size:0.67rem; margin-bottom:9px; }
-    .deep h4{ font-size:0.65rem; margin:10px 0 4px; }
-    .deep p{ font-size:0.83rem; margin-bottom:5px; max-width:none; }
-    .flow{ font-size:0.7rem; padding:8px 10px; line-height:1.65; }
-    .outcome{ font-size:0.83rem; margin-top:9px; padding-top:8px; }
-    footer{ margin-top:16px; padding-top:9px; font-size:0.66rem; }
-    a{ text-decoration:none; }
-  }
-</style>
+<meta name="description" content="Detailed CV of Priyadharshini Arumugam, Full-Stack Software Engineer: experience, project deep dives, skills and certifications.">
+<link rel="stylesheet" href="assets/ats.css">
 </head>
 <body>
 
-<div class="page">
+<div class="toolbar">
+  <a href="index.html">← Portfolio</a>
+  <div class="actions">
+    <a href="resume.html">1-page résumé</a>
+    <a class="dl" href="Priyadharshini_Arumugam_CV.pdf" download>Download PDF</a>
+  </div>
+</div>
 
-  <p class="doc-eyebrow">
-    <span class="path">priyadharshini.cv</span>
-    <span class="actions">
-      <a href="index.html">full portfolio ↗</a>
-      <a href="resume.html">1-page résumé ↗</a>
-      <a class="dl-btn" href="Priyadharshini_Arumugam_CV.pdf" download>Download PDF ↓</a>
-    </span>
-  </p>
-
-  <header class="id">
+<main class="page">
+  <header>
     <h1>Priyadharshini Arumugam</h1>
-    <p class="role">Full-Stack Software Engineer · Backend-leaning · nearly 7 years production ownership</p>
-    <div class="contact-row">
-      <a href="mailto:priyadharshiniarumugam52@gmail.com">priyadharshiniarumugam52@gmail.com</a>
-      <span class="sep">/</span>
-      <a href="tel:+919597186254">+91 95971 86254</a>
-      <span class="sep">/</span>
-      <a href="https://www.linkedin.com/in/priyadharshini-arumugam-a43973229" target="_blank" rel="noopener">linkedin.com/in/priyadharshini-arumugam-a43973229</a>
-      <span class="sep">/</span>
-      <a href="https://github.com/Priya-MRN" target="_blank" rel="noopener">github.com/Priya-MRN</a>
-      <span class="sep">/</span>
-      <a href="https://priya-mrn.github.io/portfolio/" target="_blank" rel="noopener">priya-mrn.github.io/portfolio</a>
-      <span class="sep">/</span>
-      <a href="https://olibr.com/resume/priyadharshini-arumugam-e201f2" target="_blank" rel="noopener">olibr.com/resume/priyadharshini-arumugam-e201f2</a>
-      <span class="sep">/</span>
-      <span>Puducherry, India — open to remote</span>
-    </div>
+    <p class="headline">Full-Stack Software Engineer | Backend, PHP/Laravel, REST APIs, MySQL</p>
+    <p class="contact">
+      <span>Puducherry, India (open to remote)</span>
+      <span><a href="mailto:priyadharshiniarumugam52@gmail.com">priyadharshiniarumugam52@gmail.com</a></span>
+      <span><a href="tel:+919597186254">+91 95971 86254</a></span>
+    </p>
+    <p class="contact">
+      <span><a href="https://www.linkedin.com/in/priyadharshini-arumugam-a43973229">linkedin.com/in/priyadharshini-arumugam-a43973229</a></span>
+      <span><a href="https://github.com/Priya-MRN">github.com/Priya-MRN</a></span>
+      <span><a href="https://priya-mrn.github.io/portfolio/">priya-mrn.github.io/portfolio</a></span>
+      <span><a href="https://olibr.com/resume/priyadharshini-arumugam-e201f2">olibr.com/resume/priyadharshini-arumugam-e201f2</a></span>
+    </p>
   </header>
 
   <section>
-    <h2><span>//</span> professional summary</h2>
-    <p class="lede">Full-stack software engineer, <b>nearly 7 years</b> taking features from spec to production —
-    schema design, REST APIs, and the interfaces on them — in PHP (Laravel, CodeIgniter, Symfony), Node.js and MySQL.
-    Led <b>3 production migrations</b> of live services between frameworks with API contracts preserved. Designs
-    access control as a first-class constraint on sensitive records (RBAC, consent-gated access, regulated student and
-    clinical data). Current work serves <b>10,000+ active subscribers</b>; an earlier platform handled
-    <b>6,000+ student records a year</b> across <b>13 school branches</b>. Builds with AI-assisted development and LLM
-    agent patterns — classification, tool-calling, structured output — holding generated code to the same review bar,
-    and owns the CI/CD release automation that ships it. Delivers remotely with Git, pull-request review and Agile teams. HackerRank-certified Software Engineer
-    and SQL (Intermediate).</p>
+    <h2>Professional Summary</h2>
+    <p>Full-stack software engineer with nearly 7 years taking features from specification to production: schema design,
+    REST APIs and the interfaces on top of them, in PHP (Laravel, CodeIgniter, Symfony), Node.js and MySQL. Led
+    <b>3 production migrations</b> of live services between frameworks with API contracts preserved. Treats access control as
+    a first-class design constraint for sensitive records (RBAC, consent-gated access, clinical and student data). Current work
+    serves <b>10,000+ active subscribers</b>; an earlier platform handled <b>6,000+ student records a year across 13 school
+    branches</b>. Builds with AI-assisted development and LLM agent patterns, holding generated code to the same review bar,
+    and owns the CI/CD release automation that ships it. Ranked <b>#604 of 4,459</b> in HackerRank Orchestrate (December 2026)
+    by building and deploying an AI agent.</p>
   </section>
 
   <section>
-    <h2><span>//</span> core skills</h2>
-    <div class="skills-grid">
-      <div class="k">Languages</div><div class="v">PHP, JavaScript (ES6+), TypeScript, Python, SQL, HTML5, CSS3, Dart</div>
-      <div class="k">Frameworks</div><div class="v">Laravel, Symfony, CodeIgniter, Node.js, Express.js, React, Next.js, FastAPI, Flutter, Bootstrap, jQuery</div>
-      <div class="k">Databases &amp; SQL</div><div class="v">MySQL, SQL, Redis, Eloquent ORM, relational schema design, normalisation, foreign keys, indexing, query optimisation, database migrations, caching, queues, data integrity</div>
-      <div class="k">APIs &amp; Architecture</div><div class="v">REST API design, API versioning, backward-compatible contracts, service-oriented architecture, microservices, internal API services, service decoupling, MVC, OOP, RBAC, authentication &amp; authorisation, entitlement &amp; subscription logic, RevenueCat, Stripe, Google Play Billing, Apple App Store in-app purchases, subscription reconciliation, payment webhooks, cross-platform state sync, mobile and web API parity, token-based auth, webhooks, Firebase, third-party integrations</div>
-      <div class="k">Testing &amp; Quality</div><div class="v">PHPUnit, unit testing, integration testing, test coverage, regression testing, code review, debugging, production support</div>
-      <div class="k">DevOps &amp; Delivery</div><div class="v">Git, GitHub, GitHub Actions, CI/CD, Docker, Railway, Cloudflare Workers, Linux, Jira, Confluence, Agile, Scrum, code review, pull-request workflow, release automation, production support</div>
-      <div class="k">AI Engineering</div><div class="v">LLM agent patterns (classification, tool-calling, structured output), AI-assisted development (Claude, GitHub Copilot, OpenAI Codex, Augment, Grok), prompt design, agent guardrails</div>
-      <div class="k">Frontend &amp; UI</div><div class="v">Responsive design, accessible UI, cross-browser layout, component-driven development, Figma to HTML</div>
-      <div class="k">Professional</div><div class="v">Written and verbal communication with non-technical stakeholders, technical documentation, remote collaboration across time zones, technical leadership, requirement gathering, stakeholder alignment, mentoring through code review, problem solving</div>
-      <div class="k">Growing into</div><div class="v">Go, Angular, Kubernetes (GKE), GCP, observability tooling</div>
-    </div>
+    <h2>Key Achievements</h2>
+    <ul>
+      <li>Unified <b>3 billing sources</b> (Google Play, Apple App Store, Stripe) behind one entitlement model in a shared subscription service used by 2 products.</li>
+      <li>Drove a <b>~75% lift</b> in a client's transaction volume by rebuilding a freight tool into a multi-carrier international rate estimator.</li>
+      <li>Shipped <b>3 live framework migrations</b> (CodeIgniter to Laravel, Laravel 6 to 8) with zero breaking changes for API consumers.</li>
+      <li>Reduced manual release-note writing to <b>zero</b> with an automated, non-blocking changelog pipeline.</li>
+      <li>Architected <b>2 platforms from scratch</b>: a dental EMR and a manufacturing ERP.</li>
+    </ul>
+  </section>
+
+  <section class="skills">
+    <h2>Technical Skills</h2>
+    <p><b>Languages:</b> PHP, JavaScript (ES6+), TypeScript, Python, SQL, Dart, HTML5, CSS3</p>
+    <p><b>Frameworks:</b> Laravel, Symfony, CodeIgniter, Node.js, Express.js, React, Next.js, FastAPI, Flutter, Bootstrap, jQuery</p>
+    <p><b>Databases &amp; SQL:</b> MySQL, Redis, Eloquent ORM, relational schema design, normalisation, foreign keys, indexing, query optimisation, migrations, caching, queues, data integrity</p>
+    <p><b>APIs &amp; Architecture:</b> REST API design, API versioning, backward-compatible contracts, internal API services, service-oriented architecture, MVC, OOP, RBAC, authentication and authorisation, token-based auth, webhooks, third-party integrations</p>
+    <p><b>Payments &amp; Subscriptions:</b> RevenueCat, Stripe, Google Play Billing, Apple App Store in-app purchases, subscription reconciliation, entitlement logic, cross-platform state sync</p>
+    <p><b>Testing &amp; Quality:</b> PHPUnit, unit testing, integration testing, regression testing, code review, debugging, production support</p>
+    <p><b>DevOps &amp; Delivery:</b> Git, GitHub, GitHub Actions, CI/CD, Docker, Railway, Cloudflare Workers, Linux, release automation, Jira, Confluence, Agile, Scrum</p>
+    <p><b>AI Engineering:</b> LLM agent patterns (classification, tool calling, structured output), AI-assisted development (Claude, GitHub Copilot, OpenAI Codex, Augment, Grok), prompt design, agent guardrails</p>
+    <p><b>Frontend &amp; UI:</b> Responsive and accessible UI, cross-browser layout, component-driven development, Figma to HTML</p>
+    <p><b>Professional:</b> Stakeholder communication, technical documentation, requirement gathering, remote collaboration across time zones, mentoring through code review</p>
   </section>
 
   <section>
-    <h2><span>//</span> professional experience</h2>
-    <div class="exp-item">
-      <div class="exp-head">
-        <span class="exp-title">PHP / Full Stack Developer <span class="exp-co">— Interconnected Pty Ltd, Remote (Australia)</span></span>
-        <span class="exp-when">05/2025 — Present</span>
-      </div>
-      <ul class="bullets">
-        <li><b>Deliver</b> end-to-end ownership of <b>3 production products</b> — MySQL schema, Laravel REST APIs, UI,
-        deployment, production support.</li>
-        <li><b>Migrated</b> the Practice Self-Compassion backend from CodeIgniter to Laravel, then grew the frontend
-        into a full course-creation and course-study platform (blogs, audio practices, teacher profiles).</li>
-        <li><b>Design and ship</b> new feature systems end-to-end — proof of concept, system design, UI design, build,
-        and production release — <b>4 feature systems</b> so far: courseware, meetings, articles, and practices.</li>
-        <li><b>Built</b> USPP, an internal API service owning the <b>subscription, user-access and cross-platform
-        sync logic</b> shared by <b>2 products</b> (Practice Self-Compassion and JKZ) — deployed and released
-        independently of both, and called over HTTP by web and mobile clients so entitlements and user state stay
-        consistent across platforms instead of being duplicated per project.</li>
-        <li><b>Integrated</b> <b>RevenueCat</b> to reconcile subscriptions across <b>3 billing sources</b> — Google
-        Play, the Apple App Store and Stripe — behind a single entitlement model, so a purchase made on any platform
-        unlocks access on all of them.</li>
-        <li><b>Wired</b> Practice Self-Compassion into <b>2 shared services</b> — authentication and subscription sync —
-        moving identity and entitlement off the product and onto the common service layer.</li>
-        <li><b>Automated</b> release notes on <b>every production deploy</b>: a GitHub Action parses commits and PR
-        titles, writes the changelog to Confluence via REST API, and fires a Cloudflare Workers notification with
-        retries and alerting — manual changelog writing cut to <b>zero</b>, never blocking the Railway deploy.</li>
-        <li><b>Ship and maintain</b> the JKZ B2B Teams subscription portal and marketing site, serving
-        <b>10,000+ active subscribers</b> — feature delivery, stability, reliability.</li>
-        <li><b>Modernised</b> Hjärnfokus Flutter backend integrations across major version boundaries, replacing
-        deprecated packages.</li>
-        <li><b>Collaborate</b> remote-first with Australian stakeholders on a Git/pull-request workflow, using Agile
-        and AI-assisted development daily.</li>
+    <h2>Professional Experience</h2>
+
+    <div class="role">
+      <div class="role-head"><span class="role-title">PHP / Full Stack Developer</span><span class="role-dates">05/2025 – Present</span></div>
+      <p class="role-org">Interconnected Pty Ltd — Remote (Australia)</p>
+      <ul>
+        <li>Deliver end-to-end ownership of 3 production products (MySQL schema, Laravel REST APIs, UI, deployment and production support) for a meditation and mindfulness company.</li>
+        <li>Migrated the Practice Self-Compassion backend from CodeIgniter to Laravel, preserving data integrity and API contracts, then grew the frontend from a minimal shell into a full course-creation and course-study platform with blogs, audio practices and teacher profiles.</li>
+        <li>Design and ship feature systems end to end (proof of concept, system design, UI design, build and production release): <b>4 so far</b>, covering courseware, meetings, articles and practices.</li>
+        <li>Built USPP, an internal API service that owns subscription, user-access and cross-platform sync logic for 2 products (Practice Self-Compassion and JKZ); it is deployed and released independently and called over HTTP by web and mobile clients, so entitlements and user state are not duplicated per project.</li>
+        <li>Integrated RevenueCat to reconcile subscriptions across <b>3 billing sources</b> (Google Play, Apple App Store, Stripe) behind a single entitlement model, so a purchase on any platform unlocks access on all of them.</li>
+        <li>Wired Practice Self-Compassion into 2 shared services (authentication and subscription sync), moving identity and entitlement onto the common service layer.</li>
+        <li>Automated release notes on every production deploy: a GitHub Action parses commits and PR titles, writes the changelog to Confluence via REST API and sends a Cloudflare Workers notification with retries and alerting, cutting manual changelog writing to <b>zero</b> without ever blocking the Railway deploy.</li>
+        <li>Ship and maintain the JKZ B2B Teams subscription portal and marketing site, serving <b>10,000+ active subscribers</b>.</li>
+        <li>Upgraded the Hjärnfokus Flutter app across major version boundaries, auditing and replacing outdated dependencies.</li>
+        <li>Collaborate remote-first with Australian stakeholders on a Git pull-request workflow, using Agile and AI-assisted development daily.</li>
       </ul>
     </div>
 
-    <div class="exp-item">
-      <div class="exp-head">
-        <span class="exp-title">PHP Developer <span class="exp-co">— Crontus Pty Ltd, Remote (Australia)</span></span>
-        <span class="exp-when">04/2024 — 04/2025</span>
-      </div>
-      <ul class="bullets">
-        <li><b>Led</b> migration of a nested, multi-package CodeIgniter codebase to Laravel, re-implementing logic
-        shared across multiple internal projects.</li>
-        <li><b>Shipped</b> it to production with <b>zero</b> breaking changes for dependants and <b>no</b> mobile
-        release, by holding the REST API contract unchanged.</li>
-        <li><b>Improved</b> structure, testing readiness and maintainability within the migration, not as a
-        follow-up.</li>
-        <li><b>Balanced</b> planned feature delivery against production support across Agile sprints.</li>
+    <div class="role">
+      <div class="role-head"><span class="role-title">PHP Developer</span><span class="role-dates">04/2024 – 04/2025</span></div>
+      <p class="role-org">Crontus Pty Ltd — Remote (Australia)</p>
+      <ul>
+        <li>Led the migration of a nested, multi-package CodeIgniter codebase (MyOffice) to Laravel, re-implementing logic shared across multiple internal projects.</li>
+        <li>Shipped it to production with <b>zero breaking changes</b> for dependent projects and no mobile release, by holding the REST API contract unchanged.</li>
+        <li>Improved structure, query performance, testing readiness and maintainability as part of the migration rather than as a follow-up.</li>
+        <li>Balanced planned feature delivery against production support across Agile sprints.</li>
       </ul>
     </div>
 
-    <div class="exp-item">
-      <div class="exp-head">
-        <span class="exp-title">Web Developer <span class="exp-co">— MRN Technologies Pvt. Ltd., India</span></span>
-        <span class="exp-when">06/2022 — 04/2024</span>
-      </div>
-      <ul class="bullets">
-        <li><b>Architected</b> <b>2 platforms from scratch</b> — Clinoa (dental EMR) and Fishball ERP
-        (manufacturing/inventory) — owning both through to production support.</li>
-        <li><b>Designed</b> Clinoa's MySQL schema and RBAC model, enforced identically across <b>3 clients</b>:
-        admin panel, patient app, doctor app.</li>
-        <li><b>Modelled</b> an ERP across <b>5 supply-chain stages</b> — raw materials, storage, production, packaging,
-        delivery — with separate B2B and B2C apps and driver packaging-and-tracking.</li>
-        <li><b>Modernised</b> <b>2 applications from Laravel 6 to Laravel 8</b> (GroceryMart, Service get4Fix),
-        strengthening access control with a consent-gated privacy model between customers and service agents.</li>
-        <li><b>Built</b> location-based appointment and event-discovery REST APIs for TopAlliance.</li>
+    <div class="role">
+      <div class="role-head"><span class="role-title">Web Developer</span><span class="role-dates">06/2022 – 04/2024</span></div>
+      <p class="role-org">MRN Technologies Pvt. Ltd. — India</p>
+      <ul>
+        <li>Architected <b>2 platforms from scratch</b> (Clinoa dental EMR and Fishball manufacturing ERP) and owned both through to production support.</li>
+        <li>Designed Clinoa's MySQL schema and RBAC model, enforced identically across <b>3 clients</b>: admin panel, patient app and doctor app.</li>
+        <li>Modelled an ERP across <b>5 supply-chain stages</b> (raw materials, storage, production, packaging, delivery) with separate B2B and B2C apps and driver packaging-and-tracking.</li>
+        <li>Modernised 2 applications from Laravel 6 to Laravel 8 (GroceryMart, Service get4Fix), strengthening access control with a consent-gated privacy model between customers and service agents.</li>
+        <li>Built location-based appointment and event-discovery REST APIs for TopAlliance.</li>
       </ul>
     </div>
 
-    <div class="exp-item">
-      <div class="exp-head">
-        <span class="exp-title">Freelance Tutor <span class="exp-co">— Airmath (AIRM) · during career break</span></span>
-        <span class="exp-when">10/2020 — 06/2022</span>
-      </div>
-      <ul class="bullets">
-        <li><b>Tutored</b> freelance through the Airmath (AIRM) platform during a career break (maternity leave).</li>
+    <div class="role">
+      <div class="role-head"><span class="role-title">Career Break</span><span class="role-dates">10/2020 – 06/2022</span></div>
+      <p class="role-org">Maternity leave, with part-time work</p>
+      <ul>
+        <li>Freelance tutor through the Airmath (AIRM) platform.</li>
+        <li>Process Executive at Arxt Labs Pvt. Ltd., Bangalore (operational process work).</li>
       </ul>
     </div>
 
-    <div class="exp-item">
-      <div class="exp-head">
-        <span class="exp-title">Process Executive <span class="exp-co">— Arxt Labs Pvt. Ltd., Bangalore</span></span>
-        <span class="exp-when">10/2020 — 06/2022</span>
-      </div>
-      <ul class="bullets">
-        <li><b>Executed</b> operational process work at Arxt Labs Pvt. Ltd., Bangalore.</li>
-      </ul>
-    </div>
-
-    <div class="exp-item">
-      <div class="exp-head">
-        <span class="exp-title">Software Engineer <span class="exp-co">— eSales Software Solutions LLP, India</span></span>
-        <span class="exp-when">06/2018 — 10/2020</span>
-      </div>
-      <ul class="bullets">
-        <li><b>Owned</b> SchoolSoftERP's flagship marks module for <b>2 years</b> — exams, question papers, student
-        marks and pivot tables across academic years — used by teachers across <b>13 school branches</b> and handling
-        <b>6,000+ student records a year</b>.</li>
-        <li><b>Enforced</b> role-based access across <b>4 user types</b> — teachers, management, admin and
-        superadmin — with parents reading results through the mobile app.</li>
-        <li><b>Redesigned</b> the schema and foreign-key model under a live platform, then built <b>3 surfaces</b> on
-        it: fresh REST APIs, the mobile backend, and the full admin frontend.</li>
-        <li><b>Rebuilt</b> a local freight-rate tool into a multi-carrier international shipping-rate estimator as a
-        graduate engineer, integrating <b>4 major carrier APIs</b> (FedEx, DHL, USPS and others) to return live
-        international shipment options — driving a <b>~75% lift</b> in the client's transaction volume.</li>
-        <li><b>Launched</b> the platform's <b>first</b> Firebase push notifications; earned <b>Employee of the
-        Month</b>.</li>
-        <li><b>Migrated</b> <b>hundreds of pages</b> from Core PHP to WordPress with custom themes and third-party
-        APIs, shipped the e-card feature and ran the live launch.</li>
+    <div class="role">
+      <div class="role-head"><span class="role-title">Software Engineer</span><span class="role-dates">06/2018 – 10/2020</span></div>
+      <p class="role-org">eSales Software Solutions LLP — India</p>
+      <ul>
+        <li>Owned SchoolSoftERP's flagship marks module for 2 years (exams, question papers, student marks and pivot tables across academic years), used by teachers across <b>13 school branches</b> and handling <b>6,000+ student records</b> a year.</li>
+        <li>Enforced role-based access across 4 user types (teachers, management, admin, superadmin), with parents reading results through the mobile app.</li>
+        <li>Redesigned the schema and foreign-key model under a live platform, then built 3 surfaces on it: fresh REST APIs, the mobile backend and the full admin frontend.</li>
+        <li>Rebuilt a local freight-rate tool into a multi-carrier international shipping-rate estimator, integrating 4 carrier APIs (FedEx, DHL, USPS and others) and normalising their responses, driving a <b>~75% lift</b> in the client's transaction volume.</li>
+        <li>Launched the platform's first Firebase push notifications; received <b>Employee of the Month</b>.</li>
+        <li>Migrated hundreds of pages from Core PHP to WordPress with custom themes and third-party APIs for Sri Sathya Sai Balvikas, shipped the e-card feature and ran the live launch.</li>
       </ul>
     </div>
   </section>
 
   <section>
-    <h2><span>//</span> project deep-dives</h2>
+    <h2>Project Deep Dives</h2>
 
-    <div class="deep">
-      <h3>Automated Changelog Pipeline</h3>
-      <p class="meta">GitHub Actions · Confluence REST API · Cloudflare Workers · Railway — in production</p>
-
-      <h4>Problem</h4>
-      <p>Release notes were being written manually, or skipped entirely. Non-technical stakeholders and support had no
-      reliable source of truth for what changed in each release, and engineering fielded the questions.</p>
-
-      <h4>Component boundaries &amp; data sources</h4>
-      <p class="flow">
-        <b>source of truth</b> — GitHub commits + PR titles on main<br>
-        <b>orchestration</b> — GitHub Actions, triggered on merge to main<br>
-        <b>processing</b> — scripts parsing conventional commits / PR metadata<br>
-        <b>destinations</b> — Confluence (living release page) + Cloudflare Workers (notifications)<br>
-        <b>deploy target</b> — Railway
-      </p>
-
-      <h4>Event flow</h4>
-      <ol class="steps">
-        <li>Merge to main triggers the GitHub Action.</li>
-        <li>The action checks out the repo and extracts commits since the previous successful production release tag.</li>
-        <li>Commits are filtered and formatted into a readable changelog, grouped by type where conventional commits
-        are used.</li>
-        <li>The formatted content is sent to Confluence via REST API — creating a new page or appending to the existing
-        "Releases" page.</li>
-        <li>A notification fires through a Cloudflare Worker to the team's chosen channel.</li>
-        <li>The Railway deployment job proceeds. A changelog failure never blocks it.</li>
-      </ol>
-
-      <h4>Reliability choices</h4>
-      <ul class="bullets">
-        <li><b>Environment-aware</b> — runs only in production context.</li>
-        <li><b>Non-blocking</b> — the changelog is best-effort; the deploy is the critical path.</li>
-        <li><b>Retry and alert</b> — external API calls (Confluence, Cloudflare) retry on failure, and the action is
-        marked failed so the break surfaces immediately instead of silently.</li>
-        <li><b>Separation of concerns</b> — the action is reusable and extensible for other internal automation.</li>
-      </ul>
-
-      <p class="outcome"><b>Outcome</b> — manual release-note writing disappeared, the team gained a searchable history
-      in Confluence, and stakeholders could see what went live without asking engineering. It became a reusable pattern
-      for other internal automation.</p>
+    <div class="dive">
+      <h3>USPP — Shared Subscription and Access Service (in production)</h3>
+      <p class="stack">Laravel, MySQL, REST API, RevenueCat, Stripe, Google Play Billing, App Store in-app purchases</p>
+      <p><span class="label">Problem:</span> Two products each needed subscriptions and user state across web and mobile; duplicating that logic per project would let them drift apart.</p>
+      <p><span class="label">Solution:</span> One independently deployed service owning identity, entitlements and cross-platform sync, with RevenueCat reconciling Google Play, the App Store and Stripe into a single entitlement model.</p>
+      <p><span class="label">Outcome:</span> A purchase on any platform unlocks access on all of them, and both products read the same source of truth.</p>
     </div>
 
-    <div class="deep">
-      <h3>Clinoa — Dental EMR &amp; Scheduling</h3>
-      <p class="meta">Laravel · MySQL · RBAC · REST API · Flutter — live</p>
-
-      <h4>Scope</h4>
-      <p>A dental practice's full system, owned end to end: the admin site clinicians work in, the public marketing
-      site, and the REST APIs behind separate patient and doctor mobile apps. First project I architected in Laravel.</p>
-
-      <h4>What I owned</h4>
-      <ul class="bullets">
-        <li><b>Schema design</b> — the clinical data model: patients, appointments, treatment records, and the
-        relationships that keep a medical record coherent over time.</li>
-        <li><b>Role-based access control</b> — a single permission model enforced consistently across the admin panel
-        and both mobile apps, so a doctor, a patient, and an administrator each see only their own surface of the data.</li>
-        <li><b>API layer</b> — the REST endpoints the Flutter apps consume, designed alongside the mobile work rather
-        than handed over after the fact.</li>
-        <li><b>UI/UX</b> — the admin interface and the marketing site, through to production support after launch.</li>
-      </ul>
-
-      <p class="outcome"><b>Outcome</b> — a live EMR running a practice's day-to-day scheduling and records, with one
-      access model holding across three clients.</p>
+    <div class="dive">
+      <h3>Automated Changelog Pipeline (in production)</h3>
+      <p class="stack">GitHub Actions, Confluence REST API, Cloudflare Workers, Railway</p>
+      <p><span class="label">Problem:</span> Release notes were written by hand or skipped, so support and non-technical stakeholders had no reliable record of what shipped.</p>
+      <p><span class="label">Solution:</span> Merge to main triggers an action that collects commits since the last successful production release tag, groups them by type, writes them to a living Confluence "Releases" page and notifies the team through a Cloudflare Worker before the Railway deploy proceeds. It runs only in production, retries external calls and fails loudly without blocking the deploy.</p>
+      <p><span class="label">Outcome:</span> Manual release-note writing went to zero, the team gained a searchable release history, and the pattern was reused for other internal automation.</p>
     </div>
 
-    <div class="deep">
-      <h3>MyOffice — CodeIgniter → Laravel Migration</h3>
-      <p class="meta">Laravel · CodeIgniter · Eloquent · multi-package architecture — shipped</p>
-
-      <h4>Problem</h4>
-      <p>A nested, multi-package CodeIgniter codebase where business logic was shared across several internal projects.
-      A naive port would have silently broken the dependent projects.</p>
-
-      <h4>Approach</h4>
-      <ul class="bullets">
-        <li>Mapped the package boundaries first to find what was genuinely shared versus what had been copied.</li>
-        <li>Re-implemented shared logic in Laravel, preserving behaviour for every dependent project.</li>
-        <li>Left the Flutter client untouched — the API contract held, so mobile needed no release.</li>
-        <li>Improved structure and testing readiness as part of the move rather than as a follow-up.</li>
-      </ul>
-
-      <p class="outcome"><b>Outcome</b> — delivered into production with every dependent project still working and no
-      mobile release required.</p>
+    <div class="dive">
+      <h3>Clinoa — Dental EMR and Scheduling (live)</h3>
+      <p class="stack">Laravel, MySQL, RBAC, REST API, Flutter</p>
+      <p><span class="label">Scope:</span> The clinic's admin site, public marketing site and the REST APIs behind separate patient and doctor apps; first Laravel architecture I owned.</p>
+      <p><span class="label">Owned:</span> The clinical data model (patients, appointments, treatment records), one permission model enforced across the admin panel and both apps, API design alongside the mobile work, and the admin and marketing UI through production support.</p>
+      <p><span class="label">Outcome:</span> A live EMR running the practice's daily scheduling and records, with one access model holding across three clients.</p>
     </div>
 
-    <div class="deep">
-      <h3>AI Agent + Jira Integration &amp; Support Agent AI</h3>
-      <p class="meta">Python · AI agent patterns · Jira API — prototypes</p>
-      <h4>What it does</h4>
-      <p>Automated issue workflows using AI agent patterns — classification, tool-calling, and structured output — to
-      reduce manual triage on incoming tickets. Alongside it, a customer-support automation prototype in Python built
-      around clean OOP design and explicit core logic rather than prompt-only behaviour.</p>
-      <p class="outcome"><b>Direction</b> — building reliable automation around AI, not just using AI coding tools.</p>
+    <div class="dive">
+      <h3>MyOffice — CodeIgniter to Laravel Migration (shipped)</h3>
+      <p class="stack">Laravel, CodeIgniter, Eloquent, multi-package architecture</p>
+      <p><span class="label">Problem:</span> Business logic was shared across several internal projects; a straight port would have silently broken the dependants.</p>
+      <p><span class="label">Approach:</span> Mapped package boundaries first to separate shared from copied code, re-implemented shared logic in Laravel with identical behaviour, and held the API contract so the Flutter client needed no release.</p>
+      <p><span class="label">Outcome:</span> Delivered into production with every dependent project still working.</p>
+    </div>
+
+    <div class="dive">
+      <h3>AI Agent + Jira Integration and Support Agent (prototypes)</h3>
+      <p class="stack">Python, LLM agent patterns, Jira API, structured output</p>
+      <p>Automated issue workflows using classification, tool calling and structured output to reduce manual triage, alongside a customer-support automation prototype in Python built on clean OOP and explicit core logic rather than prompts alone.</p>
     </div>
   </section>
 
   <section>
-    <h2><span>//</span> additional projects</h2>
-    <ul class="bullets">
-      <li><b>Practice Self-Compassion</b> — Laravel course platform with blogs, audio practices, and teacher
-      profiles, rebuilt from a legacy CodeIgniter API. In active development.</li>
-      <li><b>Fishball ERP</b> — manufacturing and inventory ERP spanning raw materials through delivery, with B2B/B2C
-      apps and driver tracking.</li>
-      <li><b>SchoolSoftERP Marks Module</b> — exams, question papers, marks and pivot tables, foreign-key redesign,
-      REST APIs, and the platform's first Firebase push notifications.</li>
-      <li><b>Rate Shopper</b> — multi-carrier international shipping-rate estimator across 4 major carriers (FedEx,
-      DHL, USPS and others); ~75% lift in client transaction volume.</li>
-      <li><b>TopAlliance</b> — location-based tourist event-discovery and booking APIs.</li>
-      <li><b>GroceryMart · Service get4Fix</b> — Laravel 6 → 8 modernisations with improved access control.</li>
-      <li><b>Sri Sathya Sai Balvikas</b> — Core PHP → WordPress migration of hundreds of pages, plus the e-card feature.</li>
+    <h2>Additional Projects</h2>
+    <ul>
+      <li><b>Practice Self-Compassion:</b> Laravel course platform with blogs, audio practices and teacher profiles, rebuilt from a legacy CodeIgniter API.</li>
+      <li><b>Fishball ERP:</b> manufacturing and inventory ERP from raw materials to delivery, with B2B/B2C apps and driver tracking.</li>
+      <li><b>SchoolSoftERP Marks Module:</b> exams, question papers, marks and pivot tables, foreign-key redesign, REST APIs and the platform's first Firebase push notifications.</li>
+      <li><b>Rate Shopper:</b> multi-carrier international shipping-rate estimator across 4 carriers; ~75% lift in client transaction volume.</li>
+      <li><b>TopAlliance:</b> location-based tourist event-discovery and booking APIs.</li>
+      <li><b>GroceryMart and Service get4Fix:</b> Laravel 6 to 8 modernisations with improved access control.</li>
+      <li><b>Sri Sathya Sai Balvikas:</b> Core PHP to WordPress migration of hundreds of pages, plus the e-card feature.</li>
     </ul>
   </section>
 
   <section>
-    <h2><span>//</span> certifications</h2>
-    <ul class="bullets">
-      <li><b>HackerRank — Software Engineer</b> (Role Certificate) &mdash; problem solving, SQL, REST API. <span class="mono" style="font-size:0.82em">hackerrank.com/certificates/db8485a931e5</span></li>
-      <li><b>HackerRank — SQL (Intermediate)</b> <span class="mono" style="font-size:0.82em">hackerrank.com/certificates/726606d007d0</span></li>
-      <li><b>HackerRank — SQL (Basic)</b> <span class="mono" style="font-size:0.82em">hackerrank.com/certificates/8ffbdbacf3cb</span></li>
-      <li><b>HackerRank — JavaScript (Basic)</b> <span class="mono" style="font-size:0.82em">hackerrank.com/certificates/bf101a3593e7</span></li>
-      <li><b>HackerRank — Problem Solving (Basic)</b> <span class="mono" style="font-size:0.82em">hackerrank.com/certificates/d471ba444775</span></li>
-      <li><b>GeeksforGeeks &times; OpenAI — Build with Codex</b> (Certificate of Completion) &mdash; shipped a project using OpenAI Codex.</li>
+    <h2>Certifications &amp; Awards</h2>
+    <ul>
+      <li><b>HackerRank Orchestrate, December 2026</b> — final rank #604 of 4,459 (top 14%) for building and deploying an AI agent; verified by HackerRank.</li>
+      <li><b>Employee of the Month</b> — eSales Software Solutions LLP.</li>
+      <li><b>HackerRank Software Engineer</b> (role certificate: problem solving, SQL, REST API) — hackerrank.com/certificates/db8485a931e5</li>
+      <li><b>HackerRank SQL (Intermediate)</b> — hackerrank.com/certificates/726606d007d0</li>
+      <li><b>HackerRank SQL (Basic)</b> — hackerrank.com/certificates/8ffbdbacf3cb</li>
+      <li><b>HackerRank JavaScript (Basic)</b> — hackerrank.com/certificates/bf101a3593e7</li>
+      <li><b>HackerRank Problem Solving (Basic)</b> — hackerrank.com/certificates/d471ba444775</li>
+      <li><b>GeeksforGeeks × OpenAI — Build with Codex</b> (certificate of completion): shipped a project using OpenAI Codex.</li>
     </ul>
   </section>
 
   <section>
-    <h2><span>//</span> education</h2>
-    <p><b>B.Tech, Biomedical Engineering</b> — Rajiv Gandhi College of Engineering &amp; Technology, Puducherry
-    (2014 – 2018)</p>
+    <h2>Education</h2>
+    <div class="role">
+      <div class="role-head"><span class="role-title">B.Tech, Biomedical Engineering</span><span class="role-dates">2014 – 2018</span></div>
+      <p class="role-org">Rajiv Gandhi College of Engineering &amp; Technology — Puducherry, India</p>
+    </div>
   </section>
 
   <section>
-    <h2><span>//</span> languages</h2>
-    <p>English (professional) · Tamil (native)</p>
+    <h2>Languages</h2>
+    <p>English (professional), Tamil (native)</p>
+    <p class="note" style="margin-top:8px">References available on request.</p>
   </section>
+</main>
 
-  <footer>
-    <span>References available on request · Puducherry, India · open to remote</span>
-    <span>updated 2026</span>
-  </footer>
-
-</div>
 </body>
 </html>
